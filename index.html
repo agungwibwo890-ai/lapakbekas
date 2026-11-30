@@ -403,6 +403,12 @@ header{transition:box-shadow .25s}
 header.scrolled{box-shadow:0 4px 16px rgba(0,0,0,.09)}
 #toast{background:#263238;color:#fff;border:none;bottom:94px;padding:11px 18px;font-size:13.5px;font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.28);z-index:200;letter-spacing:.1px;transform:translate(-50%,190px);opacity:0;pointer-events:none;transition:transform .38s cubic-bezier(.2,1.4,.4,1),opacity .28s}
 #toast.on{transform:translate(-50%,0);opacity:1}
+.slide{min-height:158px;display:flex;flex-direction:column;justify-content:center}
+.slide .em{display:none}
+.slide h3,.slide p{max-width:62%;text-shadow:0 1px 10px rgba(0,0,0,.35);position:relative;z-index:1}
+.s1{background:linear-gradient(90deg,rgba(0,122,60,.95) 25%,rgba(0,140,70,.55) 55%,rgba(0,140,70,.05) 80%),url('promo1.jpg') 72% 18%/cover no-repeat #00aa5b}
+.s2{background:linear-gradient(90deg,rgba(166,73,0,.95) 25%,rgba(211,84,0,.55) 55%,rgba(211,84,0,.05) 80%),url('promo2.jpg') 72% 18%/cover no-repeat #e67e22}
+.s3{background:linear-gradient(90deg,rgba(21,74,120,.95) 25%,rgba(36,113,163,.55) 55%,rgba(36,113,163,.05) 80%),url('promo3.jpg') 72% 18%/cover no-repeat #2471a3}
 @media (prefers-reduced-motion: reduce){.view.anim-fwd,.view.anim-back{animation:none!important}}
 </style>
 </head>
