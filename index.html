@@ -693,6 +693,22 @@ const CS_WA = "6285786502392";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp = n => "Rp" + Number(n||0).toLocaleString("id-ID");
+const APP_VER = "20261201-ikon";
+(function(){
+  async function lbChkUpd(){
+    try{
+      const t = await (await fetch(location.pathname + "?_=" + Date.now(), {cache:"no-store"})).text();
+      const m = t.match(/const APP_VER = "([^"]+)"/);
+      if (m && m[1] !== APP_VER && sessionStorage.getItem("lb_upd") !== m[1]) {
+        sessionStorage.setItem("lb_upd", m[1]);
+        location.replace(location.pathname + "?v=" + m[1] + location.hash);
+      }
+    }catch(e){}
+  }
+  setTimeout(lbChkUpd, 2500);
+  setInterval(lbChkUpd, 300000);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) lbChkUpd(); });
+})();
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"></use></svg>`;
 const CATS = ["Semua","iPhone","HP Android","Tablet","Laptop & Komputer","Elektronik Lainnya","Kendaraan","Lainnya"];
 let listings = [], curCat = "Semua", curDetail = null, editTarget = null, photoBlob = null, photoRemoved = false, photoItems = [];
