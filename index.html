@@ -320,6 +320,12 @@ footer{margin-bottom:72px}
 .searchpill .fbadge{position:absolute;top:-7px;right:-7px}
 .iconbtn{position:relative;border:none;background:none;font-size:21px;padding:7px 5px;cursor:pointer;line-height:1}
 .greet{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-top:14px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.dlcard{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;margin-top:10px;padding:13px 14px;border-radius:14px;background:linear-gradient(120deg,#00bc66,#009e52 55%,#008249);color:#fff;text-decoration:none;box-shadow:0 5px 16px rgba(0,170,91,.35)}
+.dlico{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
+.dlico .ic{width:25px;height:25px}
+.dltx{flex:1;min-width:0}.dltx b{display:block;font-size:15px;color:#fff}.dltx small{display:block;font-size:11.5px;color:rgba(255,255,255,.88);margin-top:1px}
+.dlbtn{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:#fff;color:#00854a;font-weight:800;font-size:13px;padding:9px 13px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dlbtn .ic{width:16px;height:16px}
 .gava{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#00c853,#00aa5b);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
 .gtx{flex:1;min-width:0}
 .gtx b{display:block;font-size:15px;color:#212121}
@@ -384,7 +390,7 @@ button,a,.card,.catbtn,.slide,.catcirc{outline:none!important}
 #btnBackSearch{display:none;border:none;background:none;color:#3d4754;cursor:pointer;padding:2px 2px 2px 0;line-height:1}
 #btnBackSearch .ic{width:21px;height:21px;vertical-align:middle}
 body.searchmode #btnBackSearch{display:inline-flex}
-body.searchmode .promo,body.searchmode .greet,body.searchmode .stats2,body.searchmode .toolbar,body.searchmode .recent,body.searchmode .sorttabs,body.searchmode #csBtn{display:none!important}
+body.searchmode .promo,body.searchmode .greet,body.searchmode .dlcard,body.searchmode .stats2,body.searchmode .toolbar,body.searchmode .recent,body.searchmode .sorttabs,body.searchmode #csBtn{display:none!important}
 .view.anim-fwd{animation:viewInFwd .3s cubic-bezier(.2,.8,.3,1)}
 .view.anim-back{animation:viewInBack .3s cubic-bezier(.2,.8,.3,1)}
 @keyframes viewInFwd{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
@@ -426,6 +432,7 @@ header.scrolled{box-shadow:0 4px 16px rgba(0,0,0,.09)}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.2 8h13.6l-1.1 11.3a2.3 2.3 0 0 1-2.3 2.1H8.6a2.3 2.3 0 0 1-2.3-2.1L5.2 8Z" fill="#00AA5B"/><path d="M8.6 10.2V6.8a3.4 3.4 0 0 1 6.8 0v3.4" fill="none" stroke="#007D43" stroke-width="1.9"/><circle cx="8.6" cy="10.4" r="1.05" fill="#B9F0D2"/><circle cx="15.4" cy="10.4" r="1.05" fill="#B9F0D2"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3.2v10M12 13.2 7.9 9.1M12 13.2l4.1-4.1" stroke="#00854a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 16.4v2.2a2.2 2.2 0 0 0 2.2 2.2h10.4a2.2 2.2 0 0 0 2.2-2.2v-2.2" stroke="#00854a" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.6" width="10" height="18.8" rx="2.4" fill="#37474F"/><rect x="8.5" y="5.4" width="7" height="12.4" rx=".8" fill="#90CAF9"/><circle cx="12" cy="19.6" r="1" fill="#B0BEC5"/></symbol>
 <symbol id="i-android" viewBox="0 0 24 24"><path d="M7.2 4.6 8.6 6.9M16.8 4.6 15.4 6.9" stroke="#3DDC84" stroke-width="1.7" stroke-linecap="round"/><path d="M5.2 11.2A6.8 6.8 0 0 1 18.8 11.2V17a1.6 1.6 0 0 1-1.6 1.6H6.8A1.6 1.6 0 0 1 5.2 17v-5.8Z" fill="#3DDC84"/><circle cx="9.3" cy="11.4" r="1.15" fill="#fff"/><circle cx="14.7" cy="11.4" r="1.15" fill="#fff"/></symbol>
 <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4.8" y="3" width="14.4" height="18" rx="2.2" fill="#5C6BC0"/><rect x="6.3" y="5.6" width="11.4" height="12.6" rx=".8" fill="#C5CAE9"/><circle cx="12" cy="19.9" r=".95" fill="#C5CAE9"/></symbol>
@@ -482,6 +489,11 @@ header.scrolled{box-shadow:0 4px 16px rgba(0,0,0,.09)}
       <div class="gtx"><b>Hai, selamat datang di LapakBekas!</b><small>Jual beli barang bekas &bull; Seluruh Indonesia</small></div>
       <button class="btn amber" id="btnSellTop">+ Jual</button>
     </div>
+    <a class="dlcard" id="dlCard" href="https://github.com/agungwibwo890-ai/lapakbekas/releases/download/v2.0/LapakBekas-Native.apk" download>
+      <span class="dlico"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span>
+      <span class="dltx"><b>LapakBekas di HP kamu</b><small>Pasang aplikasinya — notif barang baru &amp; buka lebih cepat &bull; APK 155 KB</small></span>
+      <span class="dlbtn"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg> Download</span>
+    </a>
     <div class="stats2">
       <div class="stat"><b id="stAvail">–</b><small><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg> Barang tersedia</small></div>
       <div class="stat"><b id="stSeller">–</b><small><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Penjual aktif</small></div>
@@ -1204,6 +1216,7 @@ $("sellForm").addEventListener("submit", async e=>{
 
 /* ===== Wiring ===== */
 $("btnSellTop").addEventListener("click", showSell);
+if (window.LBAndroid || window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) { var _dc = $("dlCard"); if (_dc) _dc.style.display = "none"; }
 $("q").addEventListener("input", renderGrid);
 ["fCond","fMin","fMax","fSort","fSold","fLoc2"].forEach(id=>{ $(id).addEventListener("input", renderGrid); $(id).addEventListener("change", renderGrid); });
 $("btnFilter").addEventListener("click", ()=>{
