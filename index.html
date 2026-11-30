@@ -998,11 +998,28 @@ load().then(()=>{
 (function(){
   var LS_SEEN = "lb_last_seen_listing";
   var LS_DISMISS = "lb_notif_dismiss";
+  var CAPN = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) || null;
+  var LBN = window.LBAndroid || null;
+  var permState = "default";
+  function refreshPerm(){
+    if (LBN) { try { permState = LBN.notifPermission(); } catch(e){} return Promise.resolve(permState); }
+    if (CAPN) return CAPN.checkPermissions().then(function(r){ permState = (r && r.display) || "prompt"; if (permState === "prompt") permState = "default"; return permState; }).catch(function(){ return permState; });
+    if ("Notification" in window) permState = Notification.permission;
+    return Promise.resolve(permState);
+  }
+  if (CAPN) {
+    try { CAPN.addListener("localNotificationActionPerformed", function(n){ var u = n.notification && n.notification.extra && n.notification.extra.url; if (u) location.href = u; }); } catch(e){}
+  }
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(function(){});
   }
   function swReady(){ return navigator.serviceWorker ? navigator.serviceWorker.ready : Promise.reject(new Error("no sw")); }
   function showNotif(title, body, url, tag){
+    if (LBN) { try { LBN.showNotification(title, body, url || "./"); } catch(e){} return Promise.resolve(); }
+    if (CAPN) {
+      var nid = Math.floor(Math.random() * 900000) + 1000;
+      return CAPN.schedule({ notifications: [{ title: title, body: body, id: nid, extra: { url: url || "./" }, schedule: { at: new Date(Date.now() + 200), allowWhileIdle: true } }] }).catch(function(){});
+    }
     var opts = { body: body, icon: "icon-192.png", badge: "icon-192.png", tag: tag || "lb", data: { url: url || "./" } };
     return swReady().then(function(reg){ return reg.showNotification(title, opts); })
       .catch(function(){ try { new Notification(title, opts); } catch(e){} });
@@ -1023,13 +1040,13 @@ load().then(()=>{
       if (!seen) { localStorage.setItem(LS_SEEN, l.created_at); return; }
       if (l.created_at > seen) {
         localStorage.setItem(LS_SEEN, l.created_at);
-        if ("Notification" in window && Notification.permission === "granted") notifyNew(l);
+        if (permState === "granted") notifyNew(l);
       }
     });
   };
   function maybeBanner(){
-    if (!("Notification" in window)) return;
-    if (Notification.permission !== "default") return;
+    if (!LBN && !CAPN && !("Notification" in window)) return;
+    if (permState !== "default") return;
     var d = Number(localStorage.getItem(LS_DISMISS) || 0);
     if (d && (Date.now() - d) < 7 * 24 * 3600 * 1000) return;
     var b = document.getElementById("notifBanner");
@@ -1043,7 +1060,22 @@ load().then(()=>{
   });
   if (nbYes) nbYes.addEventListener("click", function(){
     document.getElementById("notifBanner").style.display = "none";
-    Notification.requestPermission().then(function(p){
+    if (LBN) {
+      window.__lbPermCb = function(p){
+        permState = p;
+        if (p === "granted") {
+          showNotif("Selamat datang di LapakBekas! 🎉", "Notif barang baru sudah aktif. Kamu bakal dikabari tiap ada iklan terbaru tayang.", "./", "lb-welcome");
+          lbCheckNew();
+        } else {
+          localStorage.setItem(LS_DISMISS, String(Date.now()));
+        }
+      };
+      try { LBN.requestNotifPermission(); } catch(e){}
+      return;
+    }
+    var req = CAPN ? CAPN.requestPermissions().then(function(r){ return (r && r.display) || "denied"; }) : Notification.requestPermission();
+    req.then(function(p){
+      permState = p;
       if (p === "granted") {
         showNotif("Selamat datang di LapakBekas! 🎉", "Notif barang baru sudah aktif. Kamu bakal dikabari tiap ada iklan terbaru tayang.", "./", "lb-welcome");
         lbCheckNew();
@@ -1052,7 +1084,8 @@ load().then(()=>{
       }
     });
   });
-  setTimeout(function(){ lbCheckNew(); maybeBanner(); }, 2500);
+  refreshPerm();
+  setTimeout(function(){ refreshPerm().then(function(){ lbCheckNew(); maybeBanner(); }); }, 2500);
   setTimeout(function(){ lbCheckNew(); }, 10000);
   setInterval(function(){ lbCheckNew(); }, 180000);
 })();
