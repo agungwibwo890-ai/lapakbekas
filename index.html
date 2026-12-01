@@ -41,8 +41,8 @@ img{display:block}
 /* header */
 header{position:sticky;top:0;z-index:60;background:rgba(255,248,240,.82);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.6);box-shadow:0 6px 24px rgba(238,77,45,.08);padding:10px 14px 12px}
 .brandrow{display:flex;align-items:center;gap:9px;margin-bottom:10px}
-.brandmark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--org2),var(--org));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 16px rgba(238,77,45,.35);animation:floaty 6s ease-in-out infinite}
-.brandmark .ic{width:21px;height:21px}
+.brandmark{width:40px;height:40px;display:flex;align-items:center;justify-content:center;animation:floaty 6s ease-in-out infinite}
+.brandmark .ic{width:38px;height:38px;filter:drop-shadow(0 5px 10px rgba(238,77,45,.35))}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .brandname{font-size:21px;font-weight:800;letter-spacing:-.4px;color:var(--ink)}
 .brandname span{color:var(--org)}
@@ -315,7 +315,23 @@ body.searchmode #searchPanel{display:block}
 .rip{position:absolute;border-radius:50%;background:rgba(238,77,45,.16);transform:scale(0);pointer-events:none;animation:rip .55s ease-out forwards}
 @keyframes rip{to{transform:scale(2.6);opacity:0}}
 body.searchmode .promo,body.searchmode .greet,body.searchmode #dlCard,body.searchmode .scuts,body.searchmode .stats2,body.searchmode .locbar,body.searchmode .catrow,body.searchmode .toolbar,body.searchmode .sorttabs,body.searchmode .railwrap,body.searchmode #notifBanner{display:none!important}
-@media (prefers-reduced-motion: reduce){.view.anim-fwd,.view.anim-back,.card{animation:none!important}}
+.trow{display:flex;gap:11px;align-items:center;border-radius:15px;padding:11px 12px;margin-top:9px;cursor:pointer}
+.trow img{width:48px;height:48px;border-radius:11px;object-fit:cover;flex:none;background:#f3f4f6}
+.trow .ttx{flex:1;min-width:0}
+.trow b{font-size:13.8px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trow small{color:var(--mut);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.udot{width:10px;height:10px;border-radius:50%;background:var(--org);flex:none}
+.threadhead{display:flex;gap:11px;align-items:center;border-radius:16px;padding:11px 13px;margin-top:4px}
+.threadhead img{width:44px;height:44px;border-radius:11px;object-fit:cover;flex:none;background:#f3f4f6}
+.chatmsgs{display:flex;flex-direction:column;gap:8px;margin-top:13px}
+.bub{max-width:78%;padding:9px 12px;border-radius:16px;font-size:13.8px;line-height:1.5;box-shadow:0 3px 10px rgba(29,36,51,.06)}
+.bub .who{display:block;font-weight:800;font-size:11px;color:var(--orgdeep);margin-bottom:2px}
+.bub small{display:block;font-size:10.3px;opacity:.75;margin-top:3px;text-align:right}
+.bub.me{align-self:flex-end;background:linear-gradient(135deg,var(--org2),var(--org));color:#fff;border-bottom-right-radius:5px}
+.bub.them{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.composer{position:sticky;bottom:94px;display:flex;gap:8px;margin-top:13px;background:rgba(255,248,240,.9);backdrop-filter:blur(14px);padding:8px;border-radius:999px;border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow)}
+.composer input{flex:1;border:none;background:none;outline:none;padding:0 8px;font-size:14px;min-width:0}
+@media (prefers-reduced-motion: reduce){.view.anim-fwd,.view.anim-back{animation:none!important}}
 </style>
 </head>
 <body>
@@ -333,7 +349,7 @@ body.searchmode .promo,body.searchmode .greet,body.searchmode #dlCard,body.searc
 <symbol id="i-food" viewBox="0 0 48 48"><path d="M8 19a16 10 0 0 1 32 0Z" fill="#f59e0b"/><circle cx="15" cy="14" r="1.6" fill="#fff3d6"/><circle cx="24" cy="11.5" r="1.6" fill="#fff3d6"/><circle cx="33" cy="14" r="1.6" fill="#fff3d6"/><rect x="7" y="21" width="34" height="4.6" rx="2.3" fill="#34c759"/><rect x="7" y="27" width="34" height="5.4" rx="2.7" fill="#a0522d"/><path d="M8 35h32a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4Z" fill="#fbbf24"/></symbol>
 <symbol id="i-shirt" viewBox="0 0 48 48"><path d="M17 7 7 13l4 8 5-2.4V41h16V18.6l5 2.4 4-8-10-6a7 7 0 0 1-14 0Z" fill="#3b82f6"/><path d="M17 7a7 7 0 0 0 14 0l-2.2-1.2a4.8 4.8 0 0 1-9.6 0Z" fill="#2563eb"/></symbol>
 <symbol id="i-sofa" viewBox="0 0 48 48"><rect x="10" y="13" width="28" height="13" rx="5" fill="#14b8a6"/><rect x="5" y="21" width="9" height="13" rx="4" fill="#0d9488"/><rect x="34" y="21" width="9" height="13" rx="4" fill="#0d9488"/><rect x="12" y="24" width="24" height="8" rx="3.5" fill="#2dd4bf"/><rect x="9" y="36" width="5" height="5" rx="1.6" fill="#0f766e"/><rect x="34" y="36" width="5" height="5" rx="1.6" fill="#0f766e"/></symbol>
-<symbol id="i-bag" viewBox="0 0 24 24"><ellipse cx="12" cy="20.9" rx="6.2" ry="1.2" fill="#000" opacity=".08"/><path d="M5.4 8.2h13.2l-1 10.6a2.4 2.4 0 0 1-2.4 2.2H8.8a2.4 2.4 0 0 1-2.4-2.2l-1-10.6Z" fill="url(#gBag)"/><path d="M5.4 8.2h13.2l-.3 3.4H5.7L5.4 8.2Z" fill="#fff" opacity=".16"/><path d="M8.8 10.6V7.1a3.2 3.2 0 0 1 6.4 0v3.5" fill="none" stroke="#008249" stroke-width="1.8"/><circle cx="8.8" cy="10.8" r="1.05" fill="#D9FBE8"/><circle cx="15.2" cy="10.8" r="1.05" fill="#D9FBE8"/></symbol>
+<symbol id="i-logo" viewBox="0 0 48 48"><defs><linearGradient id="gLogo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a50"/><stop offset="1" stop-color="#ee4d2d"/></linearGradient></defs><path d="M17 21v-3.2A7 6.4 0 0 1 31 17.8V21" fill="none" stroke="#f6a609" stroke-width="3.6" stroke-linecap="round"/><path d="M9.5 19.5h29l-2.5 19.6A5.5 5.5 0 0 1 30.5 44h-13A5.5 5.5 0 0 1 12 38.6Z" fill="url(#gLogo)"/><ellipse cx="24" cy="24.5" rx="10.5" ry="3.4" fill="#fff" opacity=".16"/><circle cx="19.3" cy="30.6" r="1.9" fill="#fff"/><circle cx="28.7" cy="30.6" r="1.9" fill="#fff"/><path d="M20.6 35.2q3.4 3 6.8 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="16.4" cy="34.4" rx="2.2" ry="1.4" fill="#fff" opacity=".5"/><ellipse cx="31.6" cy="34.4" rx="2.2" ry="1.4" fill="#fff" opacity=".5"/></symbol><symbol id="i-logow" viewBox="0 0 48 48"><path d="M17 21v-3.2A7 6.4 0 0 1 31 17.8V21" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><path d="M9.5 19.5h29l-2.5 19.6A5.5 5.5 0 0 1 30.5 44h-13A5.5 5.5 0 0 1 12 38.6Z" fill="#fff"/><circle cx="19.3" cy="30.6" r="1.9" fill="#ee4d2d"/><circle cx="28.7" cy="30.6" r="1.9" fill="#ee4d2d"/><path d="M20.6 35.2q3.4 3 6.8 0" fill="none" stroke="#ee4d2d" stroke-width="2.2" stroke-linecap="round"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><ellipse cx="12" cy="20.9" rx="6.2" ry="1.2" fill="#000" opacity=".08"/><path d="M5.4 8.2h13.2l-1 10.6a2.4 2.4 0 0 1-2.4 2.2H8.8a2.4 2.4 0 0 1-2.4-2.2l-1-10.6Z" fill="url(#gBag)"/><path d="M5.4 8.2h13.2l-.3 3.4H5.7L5.4 8.2Z" fill="#fff" opacity=".16"/><path d="M8.8 10.6V7.1a3.2 3.2 0 0 1 6.4 0v3.5" fill="none" stroke="#008249" stroke-width="1.8"/><circle cx="8.8" cy="10.8" r="1.05" fill="#D9FBE8"/><circle cx="15.2" cy="10.8" r="1.05" fill="#D9FBE8"/></symbol>
 <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3.2v10M12 13.2 7.9 9.1M12 13.2l4.1-4.1" stroke="#d63e1f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 16.4v2.2a2.2 2.2 0 0 0 2.2 2.2h10.4a2.2 2.2 0 0 0 2.2-2.2v-2.2" stroke="#d63e1f" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><ellipse cx="12" cy="21.9" rx="4.6" ry=".9" fill="#000" opacity=".08"/><rect x="17" y="7" width=".9" height="2.8" rx=".45" fill="#546E7A"/><rect x="6.9" y="2.4" width="10.2" height="19.2" rx="2.7" fill="#263238"/><rect x="8" y="3.5" width="8" height="17" rx="1.8" fill="url(#gScr)"/><path d="M8 12V5.3A1.8 1.8 0 0 1 9.8 3.5h4.2L8 12Z" fill="#fff" opacity=".14"/><rect x="10.1" y="4.7" width="3.8" height="1.15" rx=".57" fill="#10181d"/><rect x="10.4" y="18.5" width="3.2" height=".85" rx=".42" fill="#fff" opacity=".55"/></symbol>
 <symbol id="i-android" viewBox="0 0 24 24"><ellipse cx="12" cy="21.9" rx="4.6" ry=".9" fill="#000" opacity=".08"/><rect x="6.9" y="2.4" width="10.2" height="19.2" rx="2.7" fill="#37474F"/><rect x="8" y="3.5" width="8" height="17" rx="1.8" fill="url(#gScrG)"/><path d="M8.7 13.4a3.3 3.3 0 0 1 6.6 0v1.8H8.7v-1.8Z" fill="#fff"/><path d="M9.7 10.7 9 9.2M14.3 10.7l.7-1.5" stroke="#fff" stroke-width="1.05" stroke-linecap="round"/><circle cx="10.6" cy="12.9" r=".62" fill="#00796B"/><circle cx="13.4" cy="12.9" r=".62" fill="#00796B"/><rect x="10.4" y="18.5" width="3.2" height=".85" rx=".42" fill="#fff" opacity=".55"/></symbol>
@@ -370,7 +386,7 @@ body.searchmode .promo,body.searchmode .greet,body.searchmode #dlCard,body.searc
 </defs></svg>
 <header>
   <div class="brandrow">
-    <div class="brandmark"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg></div>
+    <div class="brandmark"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></div>
     <div class="brandname">Lapak<span>Kita</span></div>
   </div>
   <div class="topbar2">
@@ -403,7 +419,7 @@ body.searchmode .promo,body.searchmode .greet,body.searchmode #dlCard,body.searc
     </div>
 
     <div class="greet glass">
-      <div class="gava" id="greetAva"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg></div>
+      <div class="gava" id="greetAva"><svg class="ic" aria-hidden="true"><use href="#i-logow"/></svg></div>
       <div class="gtx"><b>Hai, selamat datang di LapakKita!</b><small>Jual beli apa aja &bull; Seluruh Indonesia</small><small id="authState" style="color:#d63e1f;font-weight:700"></small></div>
       <div style="display:flex;flex-direction:column;gap:6px;flex:0 0 auto">
         <button class="btn" id="btnSellTop" onclick="showSell()">+ Jual</button>
@@ -538,6 +554,18 @@ body.searchmode .promo,body.searchmode .greet,body.searchmode #dlCard,body.searc
     <div id="storeBox"></div>
     <input type="file" id="avatarFile" accept="image/*" hidden>
   </section>
+  <!-- ================= CHAT ================= -->
+  <section class="view" id="view-chat">
+    <button class="backlink" onclick="goBack()">← Kembali</button>
+    <h3 class="secttl">💬 Chat</h3>
+    <div id="chatListBox"></div>
+  </section>
+
+  <!-- ================= ISI CHAT ================= -->
+  <section class="view" id="view-thread">
+    <button class="backlink" onclick="openChatList()">← Semua Chat</button>
+    <div id="threadBox"></div>
+  </section>
 </main>
 
 <!-- ================= MODAL ================= -->
@@ -585,7 +613,7 @@ body.searchmode .promo,body.searchmode .greet,body.searchmode #dlCard,body.searc
 <nav class="tabbar" id="tabbar">
   <span id="tabPill"></span>
   <button id="navHome" class="on" onclick="navHome()"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Beranda</button>
-  <button id="navSearch" onclick="navSearch()"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Cari</button>
+  <button id="navChat" onclick="openChatList()"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Chat<span class="fbadge" id="chatBadge" style="display:none">0</span></button>
   <button id="navSell" class="sell" onclick="showSell()"><span class="ic">+</span>Jual</button>
   <button id="navFav" onclick="navFav()"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>Favorit</button>
   <button id="navMine" onclick="openStore()"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg>Pusat Toko</button>
@@ -599,9 +627,9 @@ const SUPABASE_URL = "https://lmdbrlcxixacgklsjodr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_b3LoPL6ISOSDepalLhwUQA_I4phB39B";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const CS_WA = "6285786502392";
-const APP_VER = "20261201-v2";
+const APP_VER = "20261201-v2chat2";
 const CATS = ["Semua","Handphone","Komputer & Laptop","Elektronik Lainnya","Makanan & Minuman","Fashion","Rumah Tangga","Lainnya"];
-const CATSVG = {"Semua":"bag","Handphone":"phone","Komputer & Laptop":"laptop","Elektronik Lainnya":"tv","Makanan & Minuman":"food","Fashion":"shirt","Rumah Tangga":"sofa","Lainnya":"box"};
+const CATSVG = {"Semua":"logo","Handphone":"phone","Komputer & Laptop":"laptop","Elektronik Lainnya":"tv","Makanan & Minuman":"food","Fashion":"shirt","Rumah Tangga":"sofa","Lainnya":"box"};
 function catNorm(c){return {"iPhone":"Handphone","HP Android":"Handphone","Tablet":"Handphone","Laptop & Komputer":"Komputer & Laptop","Kendaraan":"Lainnya"}[c]||c}
 
 /* ================= UTIL ================= */
@@ -622,7 +650,7 @@ let listings = [], reviews = [], ratingsMap = {};
 let curCat = "Semua", curSort = "untukmu", favOnly = false, mineOnly = false;
 let curViewName = "home", curDetail = null, shopWa = null, shopFromDetail = false;
 let session = null;
-const VIEW_ORDER = {home: 0, detail: 1, sell: 1, shop: 1, cart: 1, store: 1};
+const VIEW_ORDER = {home: 0, detail: 1, sell: 1, shop: 1, cart: 1, store: 1, chat: 1, thread: 1};
 const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch(e){ return d } };
 const lsSet = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 const favs = () => lsGet("lb_favs", []);
@@ -843,7 +871,7 @@ function renderDetail(l){
     </div>
     ${reviewsHTML(l)}
     <div class="dactions">
-      ${sold ? '<button class="btn ghost" style="flex:1" disabled>Sudah Terjual</button>' : `<a class="wabtn" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(l)}">${ic("chat")} Chat Penjual (WA)</a>`}
+      ${sold ? '<button class="btn ghost" style="flex:1" disabled>Sudah Terjual</button>' : `<a class="wabtn" style="text-decoration:none" target="_blank" rel="noopener" href="${waLink(l)}">${ic("chat")} Chat Penjual (WA)</a>${l.user_id && !owner ? `<button class="btn" style="flex:1;min-width:150px" onclick="startChat('${l.id}')">💬 Chat di Aplikasi</button>` : ""}`}
     </div>
     <div class="dactions">
       <button class="btn ghost sm" onclick="toggleCart('${l.id}')">${inCart(l.id) ? "🛒 Di Keranjang ✓" : "🛒 + Keranjang Minat"}</button>
@@ -880,8 +908,8 @@ function tabPillTo(btn){
   place(); setTimeout(place, 420); setTimeout(place, 1000);
 }
 function updateNav(){
-  const map = { home: favOnly || mineOnly ? (favOnly ? "navFav" : "navMine") : "navHome", store: "navMine" };
-  ["navHome", "navFav", "navMine", "navSearch"].forEach(id => $(id).classList.remove("on"));
+  const map = { home: favOnly || mineOnly ? (favOnly ? "navFav" : "navMine") : "navHome", store: "navMine", chat: "navChat", thread: "navChat" };
+  ["navHome", "navFav", "navMine", "navChat"].forEach(id => { const n = $(id); if (n) n.classList.remove("on") });
   const active = map[curViewName];
   if (curViewName === "sell") { tabPillTo(null); return }
   if (active && $(active)) { $(active).classList.add("on"); tabPillTo($(active)) }
@@ -1106,7 +1134,7 @@ function updateAuthUI(){
 async function initAuth(){
   const { data } = await sb.auth.getSession();
   session = data?.session || null; updateAuthUI();
-  sb.auth.onAuthStateChange((_e, s) => { session = s; updateAuthUI(); renderGrid() });
+  sb.auth.onAuthStateChange((_e, s) => { session = s; updateAuthUI(); renderGrid(); if (s) { ensureProfile(); loadChats() } });
   if (window.LBAndroid) $("btnGoogle").style.display = "none";
 }
 $("btnAuth").addEventListener("click", async () => {
@@ -1163,7 +1191,7 @@ function myListingsAll(){ return listings.filter(l => isMine(l)).sort((a, b) => 
 function applyAvatar(){
   const av = localStorage.getItem("lb_avatar");
   const g = $("greetAva"); if (!g) return;
-  g.innerHTML = av ? `<img src="${av}" alt="Foto profil">` : ic("bag");
+  g.innerHTML = av ? `<img src="${av}" alt="Foto profil">` : ic("logow");
 }
 function openStore(){ showView("store"); renderStore() }
 function renderStore(){
@@ -1203,7 +1231,7 @@ function claimListing(id){ pendingCode = { id, action: "claim" }; $("codeTitle")
 function editShopName(){
   const n = prompt("Nama tokomu:", shopName());
   if (n === null) return;
-  localStorage.setItem("lb_shopname", n.trim()); renderStore(); toast("Nama toko disimpan ✓");
+  localStorage.setItem("lb_shopname", n.trim()); ensureProfile(); renderStore(); toast("Nama toko disimpan ✓");
 }
 $("avatarFile").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return;
@@ -1292,6 +1320,209 @@ async function makePoster(){
     img.onerror = () => { drawBox(null); finish() };
     img.src = ph[0];
   } else { drawBox(null); finish() }
+}
+
+
+/* ================= CHAT DALAM APLIKASI ================= */
+let chatMsgs = [], chatOff = false, curThread = null, chatTimer = null;
+const chatSeen = () => lsGet("lk_chat_seen", {});
+function threadKeyOf(m){
+  const me = myUid(); if (!me) return null;
+  if (m.sender === "room") return "room";
+  if (m.sender === "dm" || (!m.listing_id && m.recipient_id)) return "dm|" + [m.buyer_id, m.recipient_id].sort().join("|");
+  return m.buyer_id === me ? `b|${m.listing_id}|${m.seller_wa}` : `s|${m.listing_id}|${m.buyer_id}`;
+}
+let profiles = {};
+async function loadProfiles(){
+  try {
+    const { data, error } = await sb.from("profiles").select("*").limit(500);
+    if (error) throw error;
+    profiles = {}; (data || []).forEach(x => profiles[x.id] = x.name);
+  } catch(e){ /* profil belum aktif */ }
+}
+async function ensureProfile(){
+  const me = myUid(); if (!me || !session) return;
+  const name = shopName() || (session.user.email || "Pengguna").split("@")[0];
+  try { await sb.from("profiles").upsert({ id: me, name }, { onConflict: "id" }); profiles[me] = name } catch(e){}
+}
+function mySellerWas(){
+  const me = myUid(); if (!me) return new Set();
+  return new Set(listings.filter(l => l.user_id === me).map(l => normWa(l.wa_number)));
+}
+async function loadChats(){
+  if (!session) { chatMsgs = []; updateChatBadge(); return }
+  const { data, error } = await sb.from("messages").select("*").order("created_at", {ascending: false}).limit(400);
+  if (error) { chatOff = true; updateChatBadge(); return }
+  chatOff = false; chatMsgs = data || []; updateChatBadge();
+  await loadProfiles();
+}
+function chatThreads(){
+  const map = {};
+  for (const m of chatMsgs) {
+    const k = threadKeyOf(m); if (!k || k === "room") continue;
+    (map[k] = map[k] || []).push(m);
+  }
+  return Object.entries(map).map(([key, arr]) => {
+    arr.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+    const first = arr[0], me = myUid();
+    if (key.startsWith("dm|")) {
+      const peerId = first.buyer_id === me ? first.recipient_id : first.buyer_id;
+      return { key, msgs: arr, dm: true, peerId, peerName: profiles[peerId] || "Pengguna", listing: null, last: arr[arr.length - 1] };
+    }
+    const listing = listings.find(l => l.id === first.listing_id) || null;
+    return { key, msgs: arr, listing, listingId: first.listing_id, sellerWa: first.seller_wa,
+             buyerId: first.buyer_id, iAmBuyer: first.buyer_id === me, last: arr[arr.length - 1] };
+  }).sort((a, b) => new Date(b.last.created_at) - new Date(a.last.created_at));
+}
+function threadUnread(t){
+  const seen = chatSeen()[t.key] || "";
+  const me = myUid();
+  return t.msgs.filter(m => m.created_at > seen && (m.sender_id ? m.sender_id !== me : !(m.buyer_id === me && m.sender === "buyer") && !(m.buyer_id !== me && m.sender === "seller"))).length;
+}
+function updateChatBadge(){
+  const b = $("chatBadge"); if (!b) return;
+  if (!session || chatOff) { b.style.display = "none"; return }
+  const n = chatThreads().reduce((a, t) => a + threadUnread(t), 0);
+  b.style.display = n ? "" : "none"; b.textContent = n > 9 ? "9+" : n;
+}
+function markThreadSeen(key){
+  const s = chatSeen(); s[key] = new Date().toISOString(); lsSet("lk_chat_seen", s); updateChatBadge();
+}
+function openChatList(){
+  showView("chat");
+  if (!session) {
+    $("chatListBox").innerHTML = `<div class="empty">Kamu perlu masuk dulu buat pakai chat.<br><button class="btn sm" style="margin-top:12px" onclick="openModal('authModal')">👤 Masuk</button></div>`;
+    return;
+  }
+  if (chatOff) {
+    $("chatListBox").innerHTML = `<div class="empty">Fitur chat-nya belum dinyalakan di server. Sementara, chat penjual lewat tombol WhatsApp di halaman iklan ya 🙏</div>`;
+    return;
+  }
+  const th = chatThreads();
+  const roomMsgs = chatMsgs.filter(m => m.sender === "room");
+  const lastRoom = roomMsgs[0];
+  let h = `<div class="trow glass" onclick="openRoom()">
+      <div style="width:48px;height:48px;border-radius:11px;background:linear-gradient(135deg,#ffb03a,#ee4d2d);display:flex;align-items:center;justify-content:center;font-size:21px;flex:none">👥</div>
+      <div class="ttx"><b>Ruang Obrolan Umum</b>
+      <small>${lastRoom ? esc((profiles[lastRoom.sender_id] || "Pengguna") + ": " + lastRoom.body) : "Ngobrol bareng semua pengguna LapakKita"}</small></div>
+      ${lastRoom ? `<small style="color:#9aa3ab;flex:none">${timeAgo(lastRoom.created_at)}</small>` : ""}</div>`;
+  h += `<div class="secttl" style="font-size:15px">Percakapan</div>`;
+  h += th.length ? th.map(t => {
+    const ph = t.listing ? photosOf(t.listing) : [];
+    const un = threadUnread(t);
+    const title = t.dm ? t.peerName : (t.listing?.title || "Iklan");
+    const prev = t.dm ? t.last.body : `${t.iAmBuyer ? (t.listing?.seller_name || "Penjual") : "Pembeli"}: ${t.last.body}`;
+    return `<div class="trow glass" onclick="openThread('${t.key}')">
+      ${ph.length ? `<img src="${esc(ph[0])}" alt="">` : `<div style="width:48px;height:48px;border-radius:${t.dm ? "50%" : "11px"};background:${t.dm ? "linear-gradient(135deg,#ff7337,#ee4d2d)" : "#fdf0e9"};color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;flex:none">${t.dm ? esc((t.peerName || "P").trim().charAt(0).toUpperCase()) : "📦"}</div>`}
+      <div class="ttx"><b>${esc(title)}</b>
+      <small>${esc(prev)}</small></div>
+      <small style="color:#9aa3ab;flex:none">${timeAgo(t.last.created_at)}</small>
+      ${un ? '<span class="udot"></span>' : ""}</div>`;
+  }).join("") : '<div class="empty" style="padding:16px 10px">Belum ada percakapan pribadi. Mulai dari iklan, atau pilih pengguna di bawah ya.</div>';
+  const others = Object.entries(profiles).filter(([id]) => id !== myUid());
+  if (others.length) {
+    h += `<div class="secttl" style="font-size:15px">Pengguna LapakKita</div>` + others.map(([id, name]) => `
+      <div class="trow glass">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--org2),var(--org));color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;flex:none">${esc((name || "P").trim().charAt(0).toUpperCase())}</div>
+        <div class="ttx"><b>${esc(name)}</b><small>Pengguna LapakKita</small></div>
+        <button class="btn sm" onclick="startDM('${id}')">💬 Chat</button></div>`).join("");
+  }
+  $("chatListBox").innerHTML = h;
+}
+function armChatPoll(){
+  clearInterval(chatTimer);
+  chatTimer = setInterval(async () => {
+    await loadChats();
+    if (!curThread) return;
+    if (curThread.room) { if (curViewName === "thread") renderRoom(true) }
+    else if (curViewName === "thread") { const nt = chatThreads().find(x => x.key === curThread.key); if (nt) { curThread = nt; renderThread(true) } }
+  }, 6000);
+}
+function openRoom(){
+  curThread = { room: true, key: "room" };
+  showView("thread"); renderRoom(); armChatPoll();
+}
+function roomMsgs(){ return chatMsgs.filter(m => m.sender === "room").slice().sort((a, b) => new Date(a.created_at) - new Date(b.created_at)).slice(-100) }
+function renderRoom(keepScroll){
+  const arr = roomMsgs();
+  const nearBottom = !keepScroll || (window.innerHeight + window.scrollY > document.body.scrollHeight - 500);
+  $("threadBox").innerHTML = `
+    <div class="threadhead glass">
+      <div style="width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,#ffb03a,#ee4d2d);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none">👥</div>
+      <div style="flex:1;min-width:0"><b style="display:block">Ruang Obrolan Umum</b>
+      <small style="color:var(--mut)">Semua pengguna login bisa ikut ngobrol di sini</small></div>
+    </div>
+    <div class="chatmsgs">
+      ${arr.map(m => { const mineMsg = m.sender_id === myUid();
+        return `<div class="bub ${mineMsg ? "me" : "them"}">${mineMsg ? "" : `<span class="who">${esc(profiles[m.sender_id] || "Pengguna")}</span>`}${esc(m.body)}<small>${timeAgo(m.created_at)}</small></div>` }).join("") || '<div class="empty">Masih sepi. Jadi yang pertama menyapa yuk 👋</div>'}
+    </div>
+    <div class="composer">
+      <input id="chatInput" placeholder="Ngobrol di ruang umum…" maxlength="500" onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="btn" style="padding:11px 18px" onclick="sendChat()">Kirim</button>
+    </div>`;
+  if (nearBottom) setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 60);
+}
+function startDM(peerId){
+  const key = "dm|" + [myUid(), peerId].sort().join("|");
+  curThread = chatThreads().find(x => x.key === key) || { key, msgs: [], dm: true, peerId, peerName: profiles[peerId] || "Pengguna", listing: null, last: null };
+  showView("thread"); renderThread(); armChatPoll();
+}
+function openThread(key){
+  const t = chatThreads().find(x => x.key === key);
+  if (!t) { openChatList(); return }
+  curThread = t; showView("thread"); renderThread(); markThreadSeen(key); armChatPoll();
+}
+function renderThread(keepScroll){
+  const t = curThread; if (!t) return;
+  const ph = t.listing ? photosOf(t.listing) : [];
+  const who = t.dm ? "Chat pribadi" : (t.iAmBuyer ? (t.listing?.seller_name || "Penjual") : "Pembeli");
+  const box = $("threadBox");
+  const nearBottom = !keepScroll || (window.innerHeight + window.scrollY > document.body.scrollHeight - 500);
+  box.innerHTML = `
+    <div class="threadhead glass">
+      ${t.dm ? `<div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--org2),var(--org));color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none">${esc((t.peerName || "P").trim().charAt(0).toUpperCase())}</div>`
+        : ph.length ? `<img src="${esc(ph[0])}" alt="">` : '<div style="width:44px;height:44px;border-radius:11px;background:#fdf0e9;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none">📦</div>'}
+      <div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.dm ? t.peerName : (t.listing?.title || "Iklan"))}</b>
+      <small style="color:var(--mut)">${esc(who)}${t.listing ? " • " + rp(t.listing.price) : ""}</small></div>
+      ${t.listing ? `<button class="btn ghost sm" onclick="openDetail('${t.listing.id}')">Lihat Iklan</button>` : ""}
+    </div>
+    <div class="chatmsgs">
+      ${t.msgs.map(m => { const mineMsg = t.dm ? (m.sender_id ? m.sender_id === myUid() : m.buyer_id === myUid()) : (t.iAmBuyer ? m.sender === "buyer" : m.sender === "seller");
+        return `<div class="bub ${mineMsg ? "me" : "them"}">${esc(m.body)}<small>${timeAgo(m.created_at)}</small></div>` }).join("") || '<div class="empty">Belum ada pesan. Sapa duluan yuk 👋</div>'}
+    </div>
+    <div class="composer">
+      <input id="chatInput" placeholder="Tulis pesan…" maxlength="500" onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="btn" style="padding:11px 18px" onclick="sendChat()">Kirim</button>
+    </div>`;
+  if (nearBottom) setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 60);
+}
+async function sendChat(){
+  const inp = $("chatInput"); if (!inp || !curThread) return;
+  const body = inp.value.trim(); if (!body) return;
+  inp.value = "";
+  const t = curThread;
+  let data, error;
+  if (t.room) ({ data, error } = await sb.rpc("send_room", { p_body: body }));
+  else if (t.dm) ({ data, error } = await sb.rpc("send_dm", { p_recipient_id: t.peerId, p_body: body }));
+  else ({ data, error } = await sb.rpc("send_message", {
+    p_listing_id: t.listingId, p_seller_wa: t.sellerWa,
+    p_sender: t.iAmBuyer ? "buyer" : "seller", p_body: body,
+    p_buyer_id: t.iAmBuyer ? null : t.buyerId
+  }));
+  if (error || data === false) { toast("Pesan gagal terkirim — coba lagi ya"); inp.value = body; return }
+  await loadChats();
+  if (t.room) { renderRoom(); return }
+  const nt = chatThreads().find(x => x.key === t.key);
+  if (nt) { curThread = nt; renderThread(); markThreadSeen(t.key) }
+  else if (t.dm) { curThread.msgs = [...curThread.msgs, { sender_id: myUid(), sender: "dm", body, created_at: new Date().toISOString(), buyer_id: myUid(), recipient_id: t.peerId }]; renderThread() }
+}
+async function startChat(listingId){
+  const l = listings.find(x => x.id === listingId); if (!l) return;
+  if (!session) { toast("Masuk dulu buat chat di aplikasi ya"); openModal("authModal"); return }
+  if (chatOff) { toast("Fitur chat belum dinyalakan — pakai WhatsApp dulu ya"); return }
+  const key = `b|${l.id}|${normWa(l.wa_number)}`;
+  curThread = chatThreads().find(x => x.key === key) || { key, msgs: [], listing: l, listingId: l.id, sellerWa: normWa(l.wa_number), buyerId: myUid(), iAmBuyer: true, last: null };
+  showView("thread"); renderThread(); armChatPoll();
 }
 
 /* ================= PENCARIAN ================= */
@@ -1445,7 +1676,7 @@ if (window.__gcIsApp) { const d = $("dlCard"); if (d) d.style.display = "none" }
   const h = location.hash.match(/iklan-([0-9a-f-]{36})/i);
   load().then(() => { if (h) openDetail(h[1]) });
   loadReviews().then(() => { renderGrid(); if (curDetail) renderDetail(curDetail) });
-  initAuth(); startPromo(); tickCountdown(); togglePhoneFields();
+  initAuth().then(() => loadChats()); startPromo(); tickCountdown(); togglePhoneFields();
   setTimeout(maybeNotifBanner, 1500);
   setTimeout(() => lbCheckNew(), 3000);
   setInterval(() => lbCheckNew(), 180000);
