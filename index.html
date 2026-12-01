@@ -326,6 +326,13 @@ footer{margin-bottom:72px}
 .dltx{flex:1;min-width:0}.dltx b{display:block;font-size:15px;color:#fff}.dltx small{display:block;font-size:11.5px;color:rgba(255,255,255,.88);margin-top:1px}
 .dlbtn{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:#fff;color:#00854a;font-weight:800;font-size:13px;padding:9px 13px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .dlbtn .ic{width:16px;height:16px}
+.minebar{background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.minebar .btn{align-self:flex-start}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1.5px solid #dadce0;border-radius:999px;padding:11px;font-family:inherit;font-weight:700;font-size:14.5px;color:#3c4043;cursor:pointer;margin-top:14px}
+.gbtn:active{transform:scale(.99)}
+.gmark{font-weight:900;color:#4285F4;font-size:17px;line-height:1}
+.ordiv{display:flex;align-items:center;gap:10px;margin:14px 0 2px;color:var(--muted);font-size:12.5px}
+.ordiv:before,.ordiv:after{content:"";flex:1;height:1px;background:var(--border)}
 .gava{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#00c853,#00aa5b);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
 .gtx{flex:1;min-width:0}
 .gtx b{display:block;font-size:15px;color:#212121}
@@ -391,7 +398,7 @@ button,a,.card,.catbtn,.slide,.catcirc{outline:none!important}
 #btnBackSearch{display:none;border:none;background:none;color:#3d4754;cursor:pointer;padding:2px 2px 2px 0;line-height:1}
 #btnBackSearch .ic{width:21px;height:21px;vertical-align:middle}
 body.searchmode #btnBackSearch{display:inline-flex}
-body.searchmode .promo,body.searchmode .greet,body.searchmode .dlcard,body.searchmode .stats2,body.searchmode .toolbar,body.searchmode .recent,body.searchmode .sorttabs,body.searchmode #csBtn{display:none!important}
+body.searchmode .promo,body.searchmode .greet,body.searchmode .dlcard,body.searchmode #mineBar,body.searchmode .stats2,body.searchmode .toolbar,body.searchmode .recent,body.searchmode .sorttabs,body.searchmode #csBtn{display:none!important}
 .view.anim-fwd{animation:viewInFwd .3s cubic-bezier(.2,.8,.3,1)}
 .view.anim-back{animation:viewInBack .3s cubic-bezier(.2,.8,.3,1)}
 @keyframes viewInFwd{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
@@ -498,8 +505,11 @@ header.scrolled{box-shadow:0 4px 16px rgba(0,0,0,.09)}
 
     <div class="greet">
       <div class="gava"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg></div>
-      <div class="gtx"><b>Hai, selamat datang di LapakBekas!</b><small>Jual beli barang bekas &bull; Seluruh Indonesia</small></div>
-      <button class="btn amber" id="btnSellTop">+ Jual</button>
+      <div class="gtx"><b>Hai, selamat datang di LapakBekas!</b><small>Jual beli barang bekas &bull; Seluruh Indonesia</small><small id="authState" style="color:#00aa5b;font-weight:700"></small></div>
+      <div style="display:flex;flex-direction:column;gap:6px;flex:0 0 auto">
+        <button class="btn amber" id="btnSellTop">+ Jual</button>
+        <button class="btn ghost" id="btnAuth" style="padding:7px 10px;font-size:12.5px">👤 Masuk</button>
+      </div>
     </div>
     <a class="dlcard" id="dlCard" href="https://github.com/lapakbekas/lapakbekas/releases/download/v2.1/LapakBekas.apk" download>
       <span class="dlico"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span>
@@ -546,6 +556,7 @@ header.scrolled{box-shadow:0 4px 16px rgba(0,0,0,.09)}
       <button data-s="murah" onclick="setSortTab('murah')">Termurah</button>
       <button data-s="mahal" onclick="setSortTab('mahal')">Termahal</button>
     </div>
+    <div id="mineBar" class="minebar" style="display:none"></div>
     <h2 class="sech" id="gridTitle" style="margin-top:14px">Iklan Terbaru</h2>
     <div class="grid" id="grid" style="margin-top:0"></div>
     <div class="empty glass" id="emptyBox" style="display:none">
@@ -609,7 +620,7 @@ header.scrolled{box-shadow:0 4px 16px rgba(0,0,0,.09)}
         <label>Kode rahasia iklan * <small>(buat edit/hapus iklan ini nanti — jangan lupa!)</small></label>
         <input id="fCode" maxlength="30" placeholder="mis. apel1234" autocomplete="off">
       </div>
-      <div class="note">🔒 Kode rahasia itu kuncinya iklanmu. Hanya orang yang tahu kode ini yang bisa mengedit, menandai terjual, atau menghapus iklan ini. Simpan baik-baik — kode tidak bisa dipulihkan.</div>
+      <div class="note" id="codeNote">🔒 Kode rahasia itu kuncinya iklanmu. Hanya orang yang tahu kode ini yang bisa mengedit, menandai terjual, atau menghapus iklan ini. Simpan baik-baik — kode tidak bisa dipulihkan.</div>
       <button class="btn amber" type="submit" id="btnSubmit" style="width:100%;padding:14px;font-size:16px">Tayangkan Iklan</button>
     </form>
   </section>
@@ -618,7 +629,7 @@ header.scrolled{box-shadow:0 4px 16px rgba(0,0,0,.09)}
 <footer>
   <b style="color:var(--text)">LapakBekas</b> — marketplace barang bekas se-Indonesia.<br>
   Utamakan COD di tempat ramai, jangan transfer sebelum ketemu penjual.<br>
-  <span style="opacity:.75">© 2026 LapakBekas • v2.1</span>
+  <span style="opacity:.75">© 2026 LapakBekas • v2.2</span>
 </footer>
 
 <!-- Modal: kode rahasia -->
@@ -669,6 +680,24 @@ header.scrolled{box-shadow:0 4px 16px rgba(0,0,0,.09)}
   </div>
 </div>
 
+<!-- Modal: login -->
+<div class="modal" id="authModal">
+  <div class="box glass">
+    <h2>Masuk ke LapakBekas</h2>
+    <p>Dengan akun, iklanmu nempel permanen &amp; bisa dikelola dari HP mana pun — tanpa kode rahasia. Tanpa akun pun tetap bisa jualan kok.</p>
+    <button class="gbtn" id="btnGoogle"><span class="gmark">G</span> Lanjutkan dengan Google</button>
+    <p id="auGNote" style="display:none;font-size:12.5px;margin-top:10px">Login Google nggak tersedia di dalam aplikasi (aturan Google) — pakai email di bawah ini, atau buka LapakBekas lewat browser buat pakai Google.</p>
+    <div class="ordiv"><span>atau pakai email</span></div>
+    <div class="f" style="margin-top:6px"><label>Email</label><input id="auEmail" type="email" autocomplete="email" placeholder="nama@email.com"></div>
+    <div class="f"><label>Password</label><input id="auPass" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"></div>
+    <div class="actions" style="margin-top:6px">
+      <button class="btn ghost" onclick="closeModal('authModal')">Nanti</button>
+      <button class="btn" id="auSignup" style="flex:1">Daftar</button>
+      <button class="btn amber" id="auLogin" style="flex:1">Masuk</button>
+    </div>
+  </div>
+</div>
+
 <div id="lightbox" onclick="this.classList.remove('on')"><button class="x">✕</button><img id="lightboxImg" alt="Foto barang"></div>
 
 <button id="csBtn" onclick="openCS()"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg> Chat CS</button>
@@ -693,7 +722,7 @@ const CS_WA = "6285786502392";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp = n => "Rp" + Number(n||0).toLocaleString("id-ID");
-const APP_VER = "20261201-ikon";
+const APP_VER = "20261201-login";
 (function(){
   async function lbChkUpd(){
     try{
@@ -824,7 +853,7 @@ function filtered(){
   let out = listings.slice();
   if (curCat!=="Semua") out = out.filter(l=>l.category===curCat);
   if (favOnly) out = out.filter(l=>favs().includes(l.id));
-  if (mineOnly) out = out.filter(l=>mine().includes(l.id));
+  if (mineOnly) out = out.filter(l=>mine().includes(l.id) || isMineAuth(l));
   if (q) out = out.filter(l=>[l.title,l.description,l.location,l.seller_name].join(" ").toLowerCase().includes(q));
   if ($("fCond").value) out = out.filter(l=>l.condition===$("fCond").value);
   if ($("fLoc2") && $("fLoc2").value) out = out.filter(l=>(l.location||"").trim()===$("fLoc2").value);
@@ -921,6 +950,7 @@ function renderGrid(){
   $("fCount").textContent = fc;
   $("grid").innerHTML = out.map(cardHTML).join("");
   const searching = $("q").value.trim() || activeFilterCount()>0 || curCat!=="Semua";
+  renderMineBar();
   $("gridTitle").textContent = (mineOnly ? "Iklan Saya" : favOnly ? "Favorit Saya" : searching ? "Hasil Pencarian" : "Iklan Terbaru") + " • " + out.length + " barang";
   $("emptyBox").style.display = out.length ? "none" : "block";
   if (mineOnly && !out.length)
@@ -981,6 +1011,7 @@ function renderDetail(l){
   const img = safeImg(l.photo_url);
   const f = favs().includes(l.id);
   const sold = l.status==="sold";
+  const own = isMineAuth(l);
   $("detailBox").innerHTML = `
     ${galHTML(l, sold)}
     <div class="in">
@@ -1018,10 +1049,10 @@ function renderDetail(l){
       </div>
       <div class="tips glass">🛡️ <b>Tips COD aman:</b> ketemu di tempat ramai &amp; terang, cek barang dan IMEI langsung, jangan transfer sebelum melihat barang.</div>
       <div class="actions" style="border-top:1px solid var(--border);padding-top:16px">
-        <span style="color:var(--muted);font-size:13px;align-self:center">Ini iklanmu?</span>
-        <button class="btn" onclick="askCode('edit')">✏️ Edit</button>
-        ${sold?"":`<button class="btn" onclick="askCode('sold')">✔️ Tandai Terjual</button>`}
-        <button class="btn danger" onclick="askCode('delete')">🗑️ Hapus</button>
+        <span style="color:var(--muted);font-size:13px;align-self:center">${own?"Iklanmu sendiri:":"Ini iklanmu?"}</span>
+        <button class="btn" onclick="${own?"authAct('edit')":"askCode('edit')"}">✏️ Edit</button>
+        ${sold?"":`<button class="btn" onclick="${own?"authAct('sold')":"askCode('sold')"}">✔️ Tandai Terjual</button>`}
+        <button class="btn danger" onclick="${own?"authAct('delete')":"askCode('delete')"}">🗑️ Hapus</button>
       </div>
       <div class="stickybar">
         ${sold?`<span style="font-weight:800;color:var(--muted);flex:1;text-align:center">— SUDAH TERJUAL —</span>`:`<button class="wabtn" style="min-width:0" onclick="window.open(waLink(curDetail),'_blank')">${ic('chat')} Chat Penjual</button>
@@ -1083,10 +1114,24 @@ function renderRelated(l){
 let pendingAction = null;
 function openModal(id){ $(id).classList.add("on"); }
 function closeModal(id){ $(id).classList.remove("on"); }
-function askCode(action){ pendingAction = action; $("cmCode").value=""; openModal("codeModal"); setTimeout(()=>$("cmCode").focus(),80); }
+function askCode(action){ pendingAction = action; $("cmTitle").textContent = "Masukkan kode rahasia"; $("cmCode").value=""; openModal("codeModal"); setTimeout(()=>$("cmCode").focus(),80); }
 $("cmOk").addEventListener("click", async ()=>{
   const code = $("cmCode").value.trim();
   if (!code) return toast("Isi dulu kode rahasianya");
+  if (pendingAction === "claim" && claimTarget) {
+    $("cmOk").disabled = true;
+    const { data, error } = await sb.rpc("claim_listing", { p_id: claimTarget.id, p_code: code });
+    $("cmOk").disabled = false;
+    if (error) return toast("Terjadi gangguan. Coba lagi sebentar.");
+    if (!data) return toast("Kode rahasia salah — iklan belum diklaim");
+    claimTarget.user_id = myUid();
+    claimQueue.shift();
+    closeModal("codeModal");
+    toast("Iklan diklaim ke akunmu ✅");
+    renderMineBar(); renderGrid();
+    if (claimQueue.length) setTimeout(claimNext, 400);
+    return;
+  }
   const l = curDetail; if (!l) return;
   $("cmOk").disabled = true;
   try {
@@ -1128,14 +1173,20 @@ function showSell(){
   $("sellForm").reset(); resetPhotoBox();
   $("formTitle").textContent = "Pasang Iklan";
   $("formSub").textContent = "Gratis. Iklanmu langsung tampil untuk semua pengunjung LapakBekas.";
-  $("sellerFields").style.display = ""; $("codeField").style.display = "";
-  $("fCode").required = true;
+  $("sellerFields").style.display = "";
+  if (session) {
+    $("codeField").style.display = "none"; $("fCode").required = false;
+    $("codeNote").textContent = "🔐 Kamu masuk sebagai " + (session.user.email || "") + " — iklan ini nempel ke akunmu. Edit, tandai terjual & hapus cukup pakai login, nggak perlu kode rahasia.";
+  } else {
+    $("codeField").style.display = ""; $("fCode").required = true;
+    $("codeNote").textContent = "🔒 Kode rahasia itu kuncinya iklanmu. Hanya orang yang tahu kode ini yang bisa mengedit, menandai terjual, atau menghapus iklan ini. Simpan baik-baik — kode tidak bisa dipulihkan.";
+  }
   $("fSeller").required = true; $("fWa").required = true;
   $("btnSubmit").textContent = "Tayangkan Iklan";
   showView("sell");
 }
-function openEdit(l, code){
-  editTarget = { id: l.id, code, photo_url: l.photo_url || "" };
+function openEdit(l, code, auth){
+  editTarget = { id: l.id, code, auth: !!auth, photo_url: l.photo_url || "" };
   photoBlob = null; photoRemoved = false;
   $("fTitle").value = l.title; $("fPrice").value = Number(l.price).toLocaleString("id-ID");
   $("fCat").value = l.category; $("fStorage").value = l.storage || ""; $("fBh").value = l.battery_health || "";
@@ -1212,11 +1263,28 @@ $("sellForm").addEventListener("submit", async e=>{
       p_battery_health: $("fBh").value ? Number($("fBh").value) : null, p_photo_url: photoUrl || null
     };
     if (editTarget){
-      let { data, error } = await sb.rpc("edit_listing_v2", { p_id: editTarget.id, p_code: editTarget.code, ...fields, p_photos: photosArr });
-      if (error) { ({ data, error } = await sb.rpc("edit_listing", { p_id: editTarget.id, p_code: editTarget.code, ...fields })); }
-      if (error) throw error;
-      if (!data) { toast("Kode rahasia tidak cocok lagi. Muat ulang halaman."); return; }
+      let data, error;
+      if (editTarget.auth) {
+        ({ data, error } = await sb.rpc("edit_listing_auth", { p_id: editTarget.id, ...fields, p_photos: photosArr }));
+        if (error) throw error;
+        if (!data) { toast("Iklan ini bukan milik akunmu. Perubahan tidak disimpan."); return; }
+      } else {
+        ({ data, error } = await sb.rpc("edit_listing_v2", { p_id: editTarget.id, p_code: editTarget.code, ...fields, p_photos: photosArr }));
+        if (error) { ({ data, error } = await sb.rpc("edit_listing", { p_id: editTarget.id, p_code: editTarget.code, ...fields })); }
+        if (error) throw error;
+        if (!data) { toast("Kode rahasia tidak cocok lagi. Muat ulang halaman."); return; }
+      }
       toast("Perubahan disimpan ✅");
+    } else if (session) {
+      let { data: newId, error } = await sb.rpc("create_listing_auth", {
+        ...fields, p_seller_name: $("fSeller").value.trim(),
+        p_wa_number: normWa($("fWa").value), p_photos: photosArr
+      });
+      if (error) throw error;
+      if (!newId) { toast("Sesi login bermasalah — keluar lalu masuk lagi ya"); return; }
+      const mn = mine(); mn.unshift(newId); localStorage.setItem("lb_mine", JSON.stringify(mn.slice(0,100)));
+      toast("Iklanmu sudah tayang! 🎉");
+      confetti();
     } else {
       const code = $("fCode").value.trim();
       if (code.length < 4) { toast("Kode rahasia minimal 4 karakter"); return; }
@@ -1242,6 +1310,104 @@ $("sellForm").addEventListener("submit", async e=>{
   $("btnSubmit").textContent = "Tayangkan Iklan";
 });
 
+/* ===== Akun / Login ===== */
+let session = null;
+let claimTarget = null;
+let claimQueue = [];
+const myUid = () => (session && session.user ? session.user.id : null);
+function isMineAuth(l){ const u = myUid(); return !!(u && l && l.user_id && l.user_id === u); }
+function unclaimedMine(){ return mine().map(id => listings.find(x => x.id === id)).filter(x => x && !x.user_id); }
+async function initAuth(){
+  if (!sb.auth) { renderAuth(); return; }
+  try { const { data } = await sb.auth.getSession(); session = data ? data.session : null; } catch(e){}
+  try { sb.auth.onAuthStateChange((_e, s) => { session = s; renderAuth(); renderGrid(); }); } catch(e){}
+  renderAuth();
+}
+function renderAuth(){
+  const b = $("btnAuth"), st = $("authState");
+  if (b) b.textContent = session ? "Keluar" : "👤 Masuk";
+  if (st) st.textContent = session ? ("👤 " + (session.user.email || "")) : "";
+  renderMineBar();
+}
+function renderMineBar(){
+  const bar = $("mineBar"); if (!bar) return;
+  if (!mineOnly) { bar.style.display = "none"; bar.innerHTML = ""; return; }
+  bar.style.display = "";
+  if (!session) {
+    bar.innerHTML = `<b>🔐 Iklan di bawah ini tersimpan di HP ini saja.</b><span>Masuk pakai Google/email biar iklanmu nempel ke akun — ganti HP pun tetap bisa dikelola, tanpa kode rahasia.</span><button class="btn amber" onclick="openModal('authModal')">Masuk / Daftar</button>`;
+  } else {
+    const un = unclaimedMine().length;
+    bar.innerHTML = `<b>👤 Masuk sebagai ${esc(session.user.email || "")}</b><span>Iklan yang kamu pasang sambil masuk otomatis tampil di sini.</span>` +
+      (un ? `<span>Ada <b>${un} iklan</b> dari HP ini yang belum nempel ke akun.</span><button class="btn amber" onclick="startClaim()">Klaim ke Akun</button>` : `<span>Semua iklan dari HP ini sudah nempel ke akunmu ✅</span>`);
+  }
+}
+function startClaim(){
+  claimQueue = unclaimedMine();
+  if (!claimQueue.length) return toast("Nggak ada iklan lokal yang perlu diklaim");
+  claimNext();
+}
+function claimNext(){
+  const l = claimQueue[0];
+  if (!l) { renderMineBar(); renderGrid(); return; }
+  pendingAction = "claim"; claimTarget = l;
+  $("cmTitle").textContent = "Klaim: " + l.title;
+  $("cmCode").value = ""; openModal("codeModal"); setTimeout(()=>$("cmCode").focus(), 80);
+}
+async function authAct(action){
+  const l = curDetail; if (!l || !isMineAuth(l)) return;
+  if (action === "edit") { openEdit(l, null, true); return; }
+  if (action === "sold") {
+    const { data, error } = await sb.rpc("mark_sold_auth", { p_id: l.id });
+    if (error || !data) return toast("Gagal — pastikan kamu masuk dengan akun pemilik iklan");
+    l.status = "sold"; toast("Iklan ditandai TERJUAL 🎉"); renderDetail(l); renderGrid(); renderStats();
+  }
+  if (action === "delete") {
+    if (!confirm("Hapus iklan ini permanen?")) return;
+    const { data, error } = await sb.rpc("delete_listing_auth", { p_id: l.id });
+    if (error || !data) return toast("Gagal menghapus — coba lagi");
+    listings = listings.filter(x => x.id !== l.id);
+    localStorage.setItem("lb_mine", JSON.stringify(mine().filter(x => x !== l.id)));
+    toast("Iklan dihapus"); goHome(); renderGrid(); renderStats();
+  }
+}
+function authErr(e){
+  const m = (e && e.message) || "";
+  if (/invalid login/i.test(m)) return "Email atau password salah";
+  if (/not confirmed/i.test(m)) return "Email belum diverifikasi — cek kotak masuk email kamu dulu ya";
+  if (/already registered/i.test(m)) return "Email ini sudah terdaftar — langsung Masuk aja";
+  if (/password should/i.test(m)) return "Password minimal 6 karakter";
+  return "Terjadi gangguan. Coba lagi sebentar.";
+}
+$("btnAuth").addEventListener("click", async () => {
+  if (session) { if (confirm("Keluar dari akun LapakBekas?")) { await sb.auth.signOut(); toast("Sampai jumpa! Kamu sudah keluar 👋"); } }
+  else openModal("authModal");
+});
+if (window.LBAndroid) { const g = $("btnGoogle"); if (g) g.style.display = "none"; const n = $("auGNote"); if (n) n.style.display = ""; }
+$("btnGoogle").addEventListener("click", async () => {
+  const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
+  if (error) toast("Login Google belum aktif — pakai email dulu ya 🙏");
+});
+$("auLogin").addEventListener("click", async () => {
+  const email = $("auEmail").value.trim(), pass = $("auPass").value;
+  if (!email || !pass) return toast("Isi email & password dulu");
+  $("auLogin").disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+  $("auLogin").disabled = false;
+  if (error) return toast(authErr(error));
+  closeModal("authModal"); toast("Selamat datang kembali! 🎉");
+});
+$("auSignup").addEventListener("click", async () => {
+  const email = $("auEmail").value.trim(), pass = $("auPass").value;
+  if (!email || !pass) return toast("Isi email & password dulu");
+  if (pass.length < 6) return toast("Password minimal 6 karakter");
+  $("auSignup").disabled = true;
+  const { data, error } = await sb.auth.signUp({ email, password: pass, options: { emailRedirectTo: location.origin + location.pathname } });
+  $("auSignup").disabled = false;
+  if (error) return toast(authErr(error));
+  if (data && data.session) { closeModal("authModal"); toast("Akun dibuat — selamat datang! 🎉"); }
+  else toast("Akun dibuat! Cek email kamu buat verifikasi, lalu Masuk ya 📩");
+});
+
 /* ===== Wiring ===== */
 $("btnSellTop").addEventListener("click", showSell);
 if (window.LBAndroid || window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) { var _dc = $("dlCard"); if (_dc) _dc.style.display = "none"; }
@@ -1252,6 +1418,7 @@ $("btnFilter").addEventListener("click", ()=>{
 });
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click", e=>{ if (e.target===m) m.classList.remove("on"); }));
 
+initAuth();
 load().then(()=>{
   const m = location.hash.match(/#iklan-([0-9a-f-]{36})/i);
   if (m) openDetail(m[1]);
