@@ -908,6 +908,13 @@ input:focus,select:focus,textarea:focus{border-color:rgba(0,230,130,.7);box-shad
 .s4{background:linear-gradient(90deg,rgba(122,14,20,.95) 25%,rgba(158,27,30,.55) 55%,rgba(158,27,30,.05) 80%),url('promo4.jpg') 72% 18%/cover no-repeat #9e1b1e}
 /* BANNER STOP JUDOL */
 .s5{background:linear-gradient(90deg,rgba(38,16,80,.95) 25%,rgba(58,32,120,.55) 55%,rgba(58,32,120,.05) 80%),url('promo5.jpg') 72% 18%/cover no-repeat #2a1650}
+/* FIX GLASS 16: dock tanpa kaca — pil tab aktif warna terang */
+.tabbar{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+#tabPill{background:linear-gradient(135deg,#00d563,#00aa5b);box-shadow:0 6px 18px rgba(0,200,100,.45)}
+/* FIX GLASS 17: dock tetap ada (solid), tanpa efek kaca */
+.tabbar{background:#0b3524;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+/* FIX GLASS 18: dock blur + transparan lagi */
+.tabbar{background:rgba(255,255,255,.10);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);box-shadow:0 12px 32px rgba(0,0,0,.25)}
 @media (prefers-reduced-motion: reduce){.view.anim-fwd,.view.anim-back{animation:none!important}}
 </style>
 </head>
@@ -1151,7 +1158,7 @@ input:focus,select:focus,textarea:focus{border-color:rgba(0,230,130,.7);box-shad
 <footer>
   <b style="color:var(--text)">LapakBekas</b> — marketplace barang bekas se-Indonesia.<br>
   Utamakan COD di tempat ramai, jangan transfer sebelum ketemu penjual.<br>
-  <span style="opacity:.75">© 2026 LapakBekas • v7.2</span>
+  <span style="opacity:.75">© 2026 LapakBekas • v7.5</span>
 </footer>
 
 <!-- Modal: kode rahasia -->
@@ -1245,7 +1252,7 @@ const CS_WA = "6285786502392";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp = n => "Rp" + Number(n||0).toLocaleString("id-ID");
-const APP_VER = "20261201-glass13";
+const APP_VER = "20261201-glass16";
 (function(){
   async function lbChkUpd(){
     try{
