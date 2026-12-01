@@ -1,1 +1,30 @@
-{"background_color":"#ffffff","description":"Marketplace untuk semua orang — jual beli apa aja: HP, makanan, fashion, kendaraan & lainnya. Pasang iklan gratis, hubungi penjual via WhatsApp, COD aman.","display":"standalone","icons":[{"sizes":"192x192","src":"icon-192.png","type":"image/png"},{"sizes":"512x512","src":"icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icon-maskable-512.png","type":"image/png"}],"lang":"id","name":"LapakKita — Jual Beli Apa Aja","orientation":"portrait","scope":".","short_name":"LapakKita","start_url":".","theme_color":"#00aa5b"}
+{
+  "background_color": "#fff6ec",
+  "description": "Marketplace untuk semua orang — jual beli apa aja: HP, makanan, fashion, kendaraan & lainnya. Pasang iklan gratis, hubungi penjual via WhatsApp, COD aman.",
+  "display": "standalone",
+  "icons": [
+    {
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "id",
+  "name": "LapakKita — Jual Beli Apa Aja",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "LapakKita",
+  "start_url": ".",
+  "theme_color": "#ee4d2d"
+}
