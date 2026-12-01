@@ -860,6 +860,19 @@ input:focus,select:focus,textarea:focus{border-color:rgba(0,230,130,.7);box-shad
 #csModal .box button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.26)}
 /* FIX GLASS 5: variabel akar untuk tema kaca */
 :root{--text:#eaf7ef;--muted:rgba(230,245,235,.62);--border:rgba(255,255,255,.2)}
+/* FIX GLASS 6: kartu .glass umum + panel pencarian */
+.glass{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%)}
+.spchip{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.26)}
+#searchPanel h3,#searchPanel .sphead,#searchPanel b{color:#fff}
+#searchPanel button{color:#fff}
+/* FIX GLASS 7: pil tab hanya di ikon + teks rating jelas */
+#tabPill{height:36px;top:6px;border-radius:12px}
+.tabbar{background:rgba(9,28,19,.85)}
+.ratingline{color:rgba(230,245,235,.9)}
+.ratingline span{color:rgba(230,245,235,.9)}
+.starg{color:#ffb02e}
+.revsec{color:#eaf7ef}
+.revsec small{color:rgba(230,245,235,.62)}
 @media (prefers-reduced-motion: reduce){.view.anim-fwd,.view.anim-back{animation:none!important}}
 </style>
 </head>
@@ -986,7 +999,7 @@ input:focus,select:focus,textarea:focus{border-color:rgba(0,230,130,.7);box-shad
         <label>Kota / Lokasi
           <select id="fLoc2"><option value="">Semua lokasi</option></select>
         </label>
-        <label><input type="checkbox" id="fSold"> Tampilkan yang sudah terjual</label>
+        <label><input type="checkbox" id="fSold" checked> Tampilkan yang sudah terjual</label>
       </div>
     </div>
 
@@ -1101,7 +1114,7 @@ input:focus,select:focus,textarea:focus{border-color:rgba(0,230,130,.7);box-shad
 <footer>
   <b style="color:var(--text)">LapakBekas</b> — marketplace barang bekas se-Indonesia.<br>
   Utamakan COD di tempat ramai, jangan transfer sebelum ketemu penjual.<br>
-  <span style="opacity:.75">© 2026 LapakBekas • v6.0</span>
+  <span style="opacity:.75">© 2026 LapakBekas • v6.2</span>
 </footer>
 
 <!-- Modal: kode rahasia -->
@@ -1195,7 +1208,7 @@ const CS_WA = "6285786502392";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp = n => "Rp" + Number(n||0).toLocaleString("id-ID");
-const APP_VER = "20261201-glass";
+const APP_VER = "20261201-glass3";
 (function(){
   async function lbChkUpd(){
     try{
@@ -1332,7 +1345,6 @@ function activeFilterCount(){
   if ($("fMax").value) n++;
   if ($("fSort").value!=="baru") n++;
   if ($("fLoc2") && $("fLoc2").value) n++;
-  if ($("fSold").checked) n++;
   return n;
 }
 function filtered(){
