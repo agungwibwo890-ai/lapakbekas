@@ -882,6 +882,10 @@ input:focus,select:focus,textarea:focus{border-color:rgba(0,230,130,.7);box-shad
 .catbtn{gap:8px}
 .catbtn small{line-height:1.3}
 #tabPill{height:55px;top:2.5px;border-radius:16px}
+/* FIX GLASS 9: pil ngikutin kotak tombol persis + ruang kategori & locbar */
+#tabPill{transition:left .38s cubic-bezier(.3,.9,.3,1),width .38s cubic-bezier(.3,.9,.3,1),top .38s cubic-bezier(.3,.9,.3,1),height .38s cubic-bezier(.3,.9,.3,1),opacity .25s}
+.catrow{padding:16px 8px 18px}
+.locbar{margin-top:10px}
 @media (prefers-reduced-motion: reduce){.view.anim-fwd,.view.anim-back{animation:none!important}}
 </style>
 </head>
@@ -953,7 +957,7 @@ input:focus,select:focus,textarea:focus{border-color:rgba(0,230,130,.7);box-shad
 
   <!-- ======= VIEW: HOME ======= -->
   <section id="view-home" class="view on">
-    <div class="locbar" onclick="openLocFilter()"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Dikirim ke <b id="locText">Seluruh Indonesia</b></span><span class="lchev">›</span></div>
+    <div class="locbar" onclick="openLocFilter()"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Untuk <b id="locText">Seluruh Indonesia</b></span><span class="lchev">›</span></div>
       <div class="catrow" id="catChips"></div>
     <div class="promo" id="promo">
       <div class="track" id="promoTrack">
@@ -1123,7 +1127,7 @@ input:focus,select:focus,textarea:focus{border-color:rgba(0,230,130,.7);box-shad
 <footer>
   <b style="color:var(--text)">LapakBekas</b> — marketplace barang bekas se-Indonesia.<br>
   Utamakan COD di tempat ramai, jangan transfer sebelum ketemu penjual.<br>
-  <span style="opacity:.75">© 2026 LapakBekas • v6.3</span>
+  <span style="opacity:.75">© 2026 LapakBekas • v6.4</span>
 </footer>
 
 <!-- Modal: kode rahasia -->
@@ -1217,7 +1221,7 @@ const CS_WA = "6285786502392";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp = n => "Rp" + Number(n||0).toLocaleString("id-ID");
-const APP_VER = "20261201-glass4";
+const APP_VER = "20261201-glass5";
 (function(){
   async function lbChkUpd(){
     try{
@@ -1274,7 +1278,7 @@ function tabPillTo(btn) {
   const pill = $("tabPill"); if (!pill) return;
   window.__pillBtn = btn;
   if (!btn) { pill.style.opacity = "0"; return; }
-  const place = () => { if (window.__pillBtn === btn) { pill.style.opacity = "1"; pill.style.left = btn.offsetLeft + "px"; pill.style.width = btn.offsetWidth + "px"; } };
+  const place = () => { if (window.__pillBtn === btn) { pill.style.opacity = "1"; pill.style.left = (btn.offsetLeft - 4) + "px"; pill.style.width = (btn.offsetWidth + 8) + "px"; pill.style.top = (btn.offsetTop - 4) + "px"; pill.style.height = (btn.offsetHeight + 8) + "px"; } };
   place();
   setTimeout(place, 420);
 }
