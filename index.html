@@ -722,7 +722,7 @@ const CS_WA = "6285786502392";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp = n => "Rp" + Number(n||0).toLocaleString("id-ID");
-const APP_VER = "20261201-login";
+const APP_VER = "20261201-goat";
 (function(){
   async function lbChkUpd(){
     try{
@@ -1376,6 +1376,7 @@ function authErr(e){
   if (/not confirmed/i.test(m)) return "Email belum diverifikasi — cek kotak masuk email kamu dulu ya";
   if (/already registered/i.test(m)) return "Email ini sudah terdaftar — langsung Masuk aja";
   if (/password should/i.test(m)) return "Password minimal 6 karakter";
+  if (/rate limit/i.test(m)) return "Terlalu banyak email terkirim hari ini — tunggu ±1 jam dulu ya, baru coba lagi";
   return "Terjadi gangguan. Coba lagi sebentar.";
 }
 $("btnAuth").addEventListener("click", async () => {
@@ -1716,6 +1717,25 @@ async function makePoster(){
   im.onerror = () => { imgUsed = false; draw(null); finish(); };
   im.src = url;
 }
+</script>
+
+<!-- Statistik pengunjung: GoatCounter (dibedakan APK vs Web) -->
+<script>
+window.__gcIsApp = !!(window.LBAndroid || (window.matchMedia && matchMedia("(display-mode: standalone)").matches));
+window.goatcounter = { no_onload: true };
+</script>
+<script async src="https://gc.zgo.at/count.js" data-goatcounter="https://lapakbekas.goatcounter.com/count"></script>
+<script>
+(function(){
+  var tries = 0;
+  var t = setInterval(function(){
+    tries++;
+    if (window.goatcounter && window.goatcounter.count) {
+      clearInterval(t);
+      try { goatcounter.count({ path: window.__gcIsApp ? "/apk" : "/", title: window.__gcIsApp ? "LapakBekas (APK)" : "LapakBekas (Web)" }); } catch(e){}
+    } else if (tries > 40) clearInterval(t);
+  }, 250);
+})();
 </script>
 </body>
 </html>
