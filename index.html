@@ -873,6 +873,15 @@ input:focus,select:focus,textarea:focus{border-color:rgba(0,230,130,.7);box-shad
 .starg{color:#ffb02e}
 .revsec{color:#eaf7ef}
 .revsec small{color:rgba(230,245,235,.62)}
+/* FIX GLASS 8: isian formulir kaca, ruang lebih lega, pil tab penuh */
+.modal input,.modal textarea,.modal select,.revsec input,.revsec textarea,#view-detail input,#view-detail textarea,#view-sell input,#view-sell textarea,#view-sell select,#csModal textarea{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.26)}
+.modal textarea::placeholder,.modal input::placeholder,.revsec textarea::placeholder,.revsec input::placeholder{color:rgba(230,245,235,.5)}
+.kv{gap:14px}
+.kv div{padding:14px 16px;border-radius:16px}
+.catrow{padding:8px 2px 12px;gap:14px}
+.catbtn{gap:8px}
+.catbtn small{line-height:1.3}
+#tabPill{height:55px;top:2.5px;border-radius:16px}
 @media (prefers-reduced-motion: reduce){.view.anim-fwd,.view.anim-back{animation:none!important}}
 </style>
 </head>
@@ -1114,7 +1123,7 @@ input:focus,select:focus,textarea:focus{border-color:rgba(0,230,130,.7);box-shad
 <footer>
   <b style="color:var(--text)">LapakBekas</b> — marketplace barang bekas se-Indonesia.<br>
   Utamakan COD di tempat ramai, jangan transfer sebelum ketemu penjual.<br>
-  <span style="opacity:.75">© 2026 LapakBekas • v6.2</span>
+  <span style="opacity:.75">© 2026 LapakBekas • v6.3</span>
 </footer>
 
 <!-- Modal: kode rahasia -->
@@ -1208,7 +1217,7 @@ const CS_WA = "6285786502392";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp = n => "Rp" + Number(n||0).toLocaleString("id-ID");
-const APP_VER = "20261201-glass3";
+const APP_VER = "20261201-glass4";
 (function(){
   async function lbChkUpd(){
     try{
