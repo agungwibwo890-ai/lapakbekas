@@ -18,7 +18,7 @@
 :root{
   --bg:#0b0f0e; --panel:rgba(255,255,255,.055); --panel2:rgba(255,255,255,.09);
   --border:rgba(255,255,255,.12); --text:#f2f5f3; --muted:#9fb3ab;
-  --amber:#f5b93f; --amber-d:#d99a17; --green:#00e065; --red:#ff6b6b; --sky:#8ec5e8;
+  --amber:#f5b93f; --amber-d:#d99a17; --green:#ff7337; --red:#ff6b6b; --sky:#8ec5e8;
   --radius:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -65,7 +65,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 .hero h1{font-size:clamp(25px,5vw,40px);line-height:1.15;font-weight:800;position:relative;z-index:1}
 .hero h1 .a{background:linear-gradient(92deg,#ffe1a1,#f5b93f 48%,#dd8f06);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--muted);margin-top:8px;max-width:560px;font-size:15px;position:relative;z-index:1}
-.hpill{display:inline-block;margin-top:14px;background:rgba(61,220,132,.12);border:1px solid rgba(61,220,132,.38);color:#8df0b6;font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 13px;position:relative;z-index:1}
+.hpill{display:inline-block;margin-top:14px;background:rgba(61,220,132,.12);border:1px solid rgba(61,220,132,.38);color:#ffcf9d;font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 13px;position:relative;z-index:1}
 .stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;position:relative;z-index:1}
 .stat{background:rgba(0,0,0,.28);border:1px solid var(--border);border-radius:14px;padding:10px 16px;min-width:110px}
 .stat b{font-size:21px;display:block;background:linear-gradient(180deg,#fff,#cfe3d8);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -320,7 +320,7 @@ footer{margin-bottom:72px}
 .searchpill .fbadge{position:absolute;top:-7px;right:-7px}
 .iconbtn{position:relative;border:none;background:none;font-size:21px;padding:7px 5px;cursor:pointer;line-height:1}
 .greet{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-top:14px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-.dlcard{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;margin-top:10px;padding:13px 14px;border-radius:14px;background:linear-gradient(120deg,#00bc66,#ee4d2d 55%,#008249);color:#fff;text-decoration:none;box-shadow:0 5px 16px rgba(238,77,45,.35)}
+.dlcard{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;margin-top:10px;padding:13px 14px;border-radius:14px;background:linear-gradient(120deg,#ee4d2d,#ee4d2d 55%,#008249);color:#fff;text-decoration:none;box-shadow:0 5px 16px rgba(238,77,45,.35)}
 .dlico{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
 .dlico .ic{width:25px;height:25px}
 .dltx{flex:1;min-width:0}.dltx b{display:block;font-size:15px;color:#fff}.dltx small{display:block;font-size:11.5px;color:rgba(255,255,255,.88);margin-top:1px}
@@ -734,10 +734,10 @@ input:focus,select:focus,textarea:focus{border-color:#141414;box-shadow:3px 3px 
 /* ===== LIQUID GLASS v6.0: kaca buram di atas aurora hijau + animasi ===== */
 body{background:#170b04;color:#eaf7ef}
 body::before{display:block;content:"";position:fixed;inset:-25%;z-index:-2;background:
-  radial-gradient(560px 420px at 12% 0%,rgba(255,160,80,.34),transparent 62%),
-  radial-gradient(640px 480px at 88% 12%,rgba(0,170,255,.22),transparent 62%),
-  radial-gradient(720px 560px at 50% 108%,rgba(238,77,45,.32),transparent 62%),
-  radial-gradient(420px 320px at 78% 68%,rgba(190,255,90,.13),transparent 60%),#170b04;
+  radial-gradient(560px 420px at 12% 0%,rgba(255,160,80,.52),transparent 62%),
+  radial-gradient(640px 480px at 88% 12%,rgba(255,190,80,.30),transparent 62%),
+  radial-gradient(720px 560px at 50% 108%,rgba(238,77,45,.50),transparent 62%),
+  radial-gradient(420px 320px at 78% 68%,rgba(255,120,60,.20),transparent 60%),#170b04;
   animation:aurora 26s ease-in-out infinite alternate}
 body::after{display:block;content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 22%)}
 @keyframes aurora{from{transform:translate3d(-2.5%,-1.5%,0) scale(1)}to{transform:translate3d(2.5%,2%,0) scale(1.09)}}
@@ -770,7 +770,7 @@ header .filterbtn{background:rgba(255,255,255,.92);color:#3a1c07;border:none;box
 .stats2 .stat small{color:rgba(230,245,235,.7)}
 .catcirc{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:19px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .catbtn{color:rgba(235,248,239,.92)}
-.catbtn.on .catcirc{box-shadow:0 0 0 2px #00e065,0 10px 22px rgba(255,140,60,.35)}
+.catbtn.on .catcirc{box-shadow:0 0 0 2px #ff7337,0 10px 22px rgba(255,140,60,.35)}
 .sorttabs button{color:rgba(230,245,235,.65)}
 .sorttabs button.on{background:rgba(255,140,60,.9);color:#fff;box-shadow:0 8px 20px rgba(255,130,50,.4)}
 .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);color:#eaf7ef}
@@ -924,6 +924,8 @@ header .searchpill input{color:#1f2937}
 header .searchpill input::placeholder{color:#7c8590}
 #btnFilter{background:#fff1e6!important}
 header .iconbtn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.25)}
+/* OREN + LIQUID GLASS: header kaca oren lagi */
+header{background:linear-gradient(120deg,rgba(238,77,45,.80),rgba(255,115,55,.80));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
 @media (prefers-reduced-motion: reduce){.view.anim-fwd,.view.anim-back{animation:none!important}}
 </style>
 </head>
@@ -932,7 +934,7 @@ header .iconbtn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgb
 <defs>
 <linearGradient id="gBag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7337"/><stop offset="1" stop-color="#ee4d2d"/></linearGradient>
 <linearGradient id="gScr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FC3F7"/><stop offset=".55" stop-color="#7E57C2"/><stop offset="1" stop-color="#EC407A"/></linearGradient>
-<linearGradient id="gScrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9F6CA"/><stop offset="1" stop-color="#00BFA5"/></linearGradient>
+<linearGradient id="gScrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3c2"/><stop offset="1" stop-color="#00BFA5"/></linearGradient>
 <linearGradient id="gTab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD54F"/><stop offset="1" stop-color="#F06292"/></linearGradient>
 <linearGradient id="gLap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64B5F6"/><stop offset="1" stop-color="#5C6BC0"/></linearGradient>
 <linearGradient id="gTv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#818CF8"/></linearGradient>
@@ -1170,7 +1172,7 @@ header .iconbtn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgb
 <footer>
   <b style="color:var(--text)">LapakKita</b> — marketplace jual beli apa aja, se-Indonesia.<br>
   Utamakan COD di tempat ramai, jangan transfer sebelum ketemu penjual.<br>
-  <span style="opacity:.75">© 2026 LapakKita • v7.8</span>
+  <span style="opacity:.75">© 2026 LapakKita • v7.9</span>
 </footer>
 
 <!-- Modal: kode rahasia -->
@@ -1264,7 +1266,7 @@ const CS_WA = "6285786502392";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp = n => "Rp" + Number(n||0).toLocaleString("id-ID");
-const APP_VER = "20261201-glass19";
+const APP_VER = "20261201-glass20";
 (function(){
   async function lbChkUpd(){
     try{
@@ -1337,7 +1339,7 @@ function normWa(raw){
   return d;
 }
 function isNew(l){ return (Date.now() - new Date(l.created_at).getTime()) < 48*3600*1000; }
-function bhColor(bh){ return bh>=85 ? "#00e065" : bh>=75 ? "#f5b93f" : "#ff6b6b"; }
+function bhColor(bh){ return bh>=85 ? "#ff7337" : bh>=75 ? "#f5b93f" : "#ff6b6b"; }
 function safeImg(u){ return (u && /^https:\/\//.test(u)) ? u : ""; }
 
 function skeleton(){
