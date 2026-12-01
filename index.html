@@ -886,6 +886,10 @@ input:focus,select:focus,textarea:focus{border-color:rgba(0,230,130,.7);box-shad
 #tabPill{transition:left .38s cubic-bezier(.3,.9,.3,1),width .38s cubic-bezier(.3,.9,.3,1),top .38s cubic-bezier(.3,.9,.3,1),height .38s cubic-bezier(.3,.9,.3,1),opacity .25s}
 .catrow{padding:16px 8px 18px}
 .locbar{margin-top:10px}
+/* FIX GLASS 10: ring kategori terpilih tidak terpotong tombolnya sendiri */
+.catbtn{padding:7px 7px 3px;margin:-7px -7px -3px}
+.catrow{gap:28px;padding:16px 12px 18px}
+.catbtn.on .catcirc{transform:scale(1.03)}
 @media (prefers-reduced-motion: reduce){.view.anim-fwd,.view.anim-back{animation:none!important}}
 </style>
 </head>
@@ -1127,7 +1131,7 @@ input:focus,select:focus,textarea:focus{border-color:rgba(0,230,130,.7);box-shad
 <footer>
   <b style="color:var(--text)">LapakBekas</b> — marketplace barang bekas se-Indonesia.<br>
   Utamakan COD di tempat ramai, jangan transfer sebelum ketemu penjual.<br>
-  <span style="opacity:.75">© 2026 LapakBekas • v6.4</span>
+  <span style="opacity:.75">© 2026 LapakBekas • v6.6</span>
 </footer>
 
 <!-- Modal: kode rahasia -->
@@ -1221,7 +1225,7 @@ const CS_WA = "6285786502392";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp = n => "Rp" + Number(n||0).toLocaleString("id-ID");
-const APP_VER = "20261201-glass5";
+const APP_VER = "20261201-glass7";
 (function(){
   async function lbChkUpd(){
     try{
@@ -1274,14 +1278,7 @@ function showView(name){
   else if (name === "sell") { $("navHome").classList.remove("on"); $("navFav").classList.remove("on"); $("navMine").classList.remove("on"); tabPillTo(null); }
 }
 function goHome(){ showView("home"); history.replaceState(null,""," "); }
-function tabPillTo(btn) {
-  const pill = $("tabPill"); if (!pill) return;
-  window.__pillBtn = btn;
-  if (!btn) { pill.style.opacity = "0"; return; }
-  const place = () => { if (window.__pillBtn === btn) { pill.style.opacity = "1"; pill.style.left = (btn.offsetLeft - 4) + "px"; pill.style.width = (btn.offsetWidth + 8) + "px"; pill.style.top = (btn.offsetTop - 4) + "px"; pill.style.height = (btn.offsetHeight + 8) + "px"; } };
-  place();
-  setTimeout(place, 420);
-}
+function tabPillTo(btn) {   const pill = $("tabPill"); if (!pill) return;   window.__pillBtn = btn;   if (!btn) { pill.style.opacity = "0"; return; }   const place = () => { const b = window.__pillBtn; if (!b) return; pill.style.opacity = "1"; pill.style.left = (b.offsetLeft - 6) + "px"; pill.style.width = (b.offsetWidth + 12) + "px"; pill.style.top = (b.offsetTop - 6) + "px"; pill.style.height = (b.offsetHeight + 12) + "px"; };   place();   setTimeout(place, 420);   setTimeout(place, 1000); }
 window.addEventListener("resize", () => { const b = document.querySelector(".tabbar button.on"); if (b) tabPillTo(b); });
 function updateNav(){
   $("navHome").classList.toggle("on", !favOnly && !mineOnly);
@@ -2261,7 +2258,7 @@ $("avatarFile").addEventListener("change", async (e) => {
   e.target.value = "";
 });
 applyAvatar();
-setTimeout(() => tabPillTo($("navHome")), 400);
+setTimeout(() => tabPillTo($("navHome")), 400); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { const b = document.querySelector(".tabbar button.on"); if (b) tabPillTo(b); });
 
 /* ===== Tombol Kembali HP: navigasi di dalam aplikasi, jangan langsung keluar ===== */
 function lbPush(){ try { history.pushState({ lb: "guard" }, ""); } catch(e){} window.__lbGuard = true; }
