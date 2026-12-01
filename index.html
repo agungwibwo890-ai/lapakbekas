@@ -741,7 +741,7 @@ header.scrolled{box-shadow:0 4px 16px rgba(0,0,0,.09)}
 <footer>
   <b style="color:var(--text)">LapakBekas</b> — marketplace barang bekas se-Indonesia.<br>
   Utamakan COD di tempat ramai, jangan transfer sebelum ketemu penjual.<br>
-  <span style="opacity:.75">© 2026 LapakBekas • v2.6</span>
+  <span style="opacity:.75">© 2026 LapakBekas • v2.7</span>
 </footer>
 
 <!-- Modal: kode rahasia -->
@@ -834,7 +834,7 @@ const CS_WA = "6285786502392";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp = n => "Rp" + Number(n||0).toLocaleString("id-ID");
-const APP_VER = "20261201-toko";
+const APP_VER = "20261201-back";
 (function(){
   async function lbChkUpd(){
     try{
@@ -881,6 +881,7 @@ function showView(name){
   if (name !== curViewName) { void el.offsetWidth; el.classList.add(fwd ? "anim-fwd" : "anim-back"); }
   curViewName = name;
   window.scrollTo({top:0});
+  if (name !== "home" && !window.__lbGuard) { try { history.pushState({ lb: "guard" }, ""); } catch(e){} window.__lbGuard = true; }
 }
 function goHome(){ showView("home"); history.replaceState(null,""," "); }
 function updateNav(){
@@ -1790,11 +1791,29 @@ $("q").addEventListener("input", renderGrid);
 $("q").addEventListener("keydown", e => { if (e.key === "Enter") pushSearchHist($("q").value); });
 ["fCond","fMin","fMax","fSort","fSold","fLoc2"].forEach(id=>{ $(id).addEventListener("input", renderGrid); $(id).addEventListener("change", renderGrid); });
 $("btnFilter").addEventListener("click", ()=>{
-  const r = $("filterRow"); r.style.display = r.style.display==="none" ? "flex" : "none";
+  const r = $("filterRow");
+  const opening = r.style.display === "none";
+  r.style.display = opening ? "flex" : "none";
+  if (opening) {
+    if (document.body.classList.contains("searchmode")) document.body.classList.remove("searchmode");
+    setTimeout(() => { const tb = document.querySelector(".toolbar"); if (tb) tb.scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
+  }
 });
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click", e=>{ if (e.target===m) m.classList.remove("on"); }));
 
 $("grid").innerHTML = '<div class="skel"><div class="skimg"></div><div class="skline"></div><div class="skline short"></div></div>'.repeat(4);
+/* ===== Tombol Kembali HP: navigasi di dalam aplikasi, jangan langsung keluar ===== */
+function lbPush(){ try { history.pushState({ lb: "guard" }, ""); } catch(e){} window.__lbGuard = true; }
+lbPush();
+window.addEventListener("popstate", () => {
+  window.__lbGuard = false;
+  const m = document.querySelector(".modal.on");
+  if (m) { m.classList.remove("on"); lbPush(); return; }
+  if (document.body.classList.contains("searchmode")) { const b = $("btnBackSearch"); if (b) b.click(); lbPush(); return; }
+  if (curViewName === "shop") { shopBack(); lbPush(); return; }
+  if (curViewName !== "home") { goHome(); lbPush(); return; }
+  toast("Tekan sekali lagi untuk keluar");
+});
 initAuth();
 load().then(()=>{
   const m = location.hash.match(/#iklan-([0-9a-f-]{36})/i);
