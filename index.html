@@ -926,6 +926,19 @@ header .searchpill input::placeholder{color:#7c8590}
 header .iconbtn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.25)}
 /* OREN + LIQUID GLASS: header kaca oren lagi */
 header{background:linear-gradient(120deg,rgba(238,77,45,.80),rgba(255,115,55,.80));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+/* PREMIUM v8.0: blur lebih kuat + animasi premium */
+header,.tabbar,.card,.glass,.greet,.locbar,.stats2 .stat,.storehead,.strow,.crow,.rcard,.railwrap,.seller.glass,.tips.glass,.kv div,.modal .box{backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%)}
+header{background-size:180% 180%;animation:hdrFlow 12s ease-in-out infinite alternate}
+@keyframes hdrFlow{from{background-position:0% 40%}to{background-position:100% 60%}}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%);transform:translateX(-120%);animation:gloss 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes gloss{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+.view.anim-fwd,.view.anim-back{animation:viewIn .45s cubic-bezier(.22,.9,.26,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(12px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+#tabPill{transition:left .5s cubic-bezier(.34,1.35,.4,1),width .5s cubic-bezier(.34,1.35,.4,1),top .5s cubic-bezier(.34,1.35,.4,1),height .5s cubic-bezier(.34,1.35,.4,1)}
+.card .ph img{transition:transform .6s cubic-bezier(.22,.9,.26,1)}
+.card:active .ph img{transform:scale(1.06)}
+.emchip{display:inline-flex;animation:floaty 5s ease-in-out infinite}
+#btnSellTop{animation:pulseGlow 2.6s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.view.anim-fwd,.view.anim-back{animation:none!important}}
 </style>
 </head>
@@ -1172,7 +1185,7 @@ header{background:linear-gradient(120deg,rgba(238,77,45,.80),rgba(255,115,55,.80
 <footer>
   <b style="color:var(--text)">LapakKita</b> — marketplace jual beli apa aja, se-Indonesia.<br>
   Utamakan COD di tempat ramai, jangan transfer sebelum ketemu penjual.<br>
-  <span style="opacity:.75">© 2026 LapakKita • v7.9</span>
+  <span style="opacity:.75">© 2026 LapakKita • v8.0</span>
 </footer>
 
 <!-- Modal: kode rahasia -->
@@ -1266,7 +1279,7 @@ const CS_WA = "6285786502392";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp = n => "Rp" + Number(n||0).toLocaleString("id-ID");
-const APP_VER = "20261201-glass20";
+const APP_VER = "20261201-glass21";
 (function(){
   async function lbChkUpd(){
     try{
