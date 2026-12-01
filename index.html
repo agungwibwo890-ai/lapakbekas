@@ -486,6 +486,25 @@ header.scrolled{box-shadow:0 4px 16px rgba(0,0,0,.09)}
 .shoptx h1{margin:0 0 3px;font-size:19px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .shopstats{display:flex;gap:14px;margin-top:7px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
 .shopstats b{color:var(--text)}
+#searchPanel{display:none}
+#searchPanel.on{display:block}
+.spanel{padding:13px 14px;margin-bottom:12px}
+.spgroup{margin-bottom:12px}
+.spgroup:last-child{margin-bottom:0}
+.sphead{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.sphead b{font-size:14px}
+.sphead button{background:none;border:none;color:#e11937;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit}
+.spchips{display:flex;flex-wrap:wrap;gap:7px}
+.spchip{background:#f1f4f3;border:1px solid var(--border);border-radius:99px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--text)}
+.crow{display:flex;gap:11px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;margin-bottom:10px;align-items:center}
+.crow img{width:62px;height:62px;object-fit:cover;border-radius:10px;flex:0 0 auto}
+.crow .cnoimg{width:62px;height:62px;border-radius:10px;background:#f1f3f2;display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 auto}
+.crow .ctx{flex:1;min-width:0}
+.crow h4{margin:0 0 2px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .cprice{font-weight:800;font-size:14.5px}
+.crow .cbtns{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.crow .cbtns button{border:none;border-radius:9px;padding:8px 11px;font-family:inherit;font-weight:700;font-size:12px;cursor:pointer}
+.carttotal{background:#e6f7ee;border:1px solid #bfe9d2;border-radius:14px;padding:14px 16px;margin-top:6px}
 .gthumbs{display:flex;gap:8px;padding:10px 14px 0;overflow-x:auto}
 .gthumbs img{width:58px;height:58px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent;flex:none}
 .gthumbs img.on{border-color:#00aa5b}
@@ -551,7 +570,7 @@ header.scrolled{box-shadow:0 4px 16px rgba(0,0,0,.09)}
     </div>
     <button class="iconbtn" onclick="openCS()" aria-label="Chat CS"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></button>
     <button class="iconbtn" id="btnBell" aria-label="Notifikasi"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></button>
-    <button class="iconbtn" onclick="navFav()" aria-label="Favorit"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg></button>
+    <button class="iconbtn" onclick="openCart()" aria-label="Keranjang Minat"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg><span class="fbadge" id="cartCount" style="display:none">0</span></button>
   </div>
 </header>
 
@@ -637,6 +656,7 @@ header.scrolled{box-shadow:0 4px 16px rgba(0,0,0,.09)}
       <div class="rail" id="rail"></div>
     </div>
     <div id="mineBar" class="minebar" style="display:none"></div>
+    <div id="searchPanel"></div>
     <h2 class="sech" id="gridTitle" style="margin-top:14px">Iklan Terbaru</h2>
     <div class="grid" id="grid" style="margin-top:0"></div>
     <div class="empty glass" id="emptyBox" style="display:none">
@@ -721,7 +741,7 @@ header.scrolled{box-shadow:0 4px 16px rgba(0,0,0,.09)}
 <footer>
   <b style="color:var(--text)">LapakBekas</b> — marketplace barang bekas se-Indonesia.<br>
   Utamakan COD di tempat ramai, jangan transfer sebelum ketemu penjual.<br>
-  <span style="opacity:.75">© 2026 LapakBekas • v2.5</span>
+  <span style="opacity:.75">© 2026 LapakBekas • v2.6</span>
 </footer>
 
 <!-- Modal: kode rahasia -->
@@ -814,7 +834,7 @@ const CS_WA = "6285786502392";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rp = n => "Rp" + Number(n||0).toLocaleString("id-ID");
-const APP_VER = "20261201-rating";
+const APP_VER = "20261201-toko";
 (function(){
   async function lbChkUpd(){
     try{
@@ -1096,6 +1116,105 @@ async function submitReview(){
   }
 }
 
+/* ===== Keranjang Minat ===== */
+function cartIds(){ try { return JSON.parse(localStorage.getItem("lb_cart") || "[]"); } catch(e){ return []; } }
+function setCartIds(a){ try { localStorage.setItem("lb_cart", JSON.stringify(a)); } catch(e){} }
+function inCart(id){ return cartIds().includes(id); }
+function updateCartBadge(){
+  const el = $("cartCount"); if (!el) return;
+  const n = cartIds().filter(id => listings.some(l => l.id === id)).length;
+  el.style.display = n ? "inline-block" : "none";
+  el.textContent = n;
+}
+function toggleCart(id){
+  let a = cartIds();
+  if (a.includes(id)) { a = a.filter(x => x !== id); toast("Dihapus dari keranjang minat"); }
+  else { a.push(id); toast("Masuk keranjang minat 🛒"); }
+  setCartIds(a); updateCartBadge();
+  if (curViewName === "cart") renderCart();
+  else if (curDetail && curDetail.id === id && curViewName === "detail") renderDetail(curDetail);
+}
+function removeCart(id){ setCartIds(cartIds().filter(x => x !== id)); updateCartBadge(); renderCart(); }
+function openCart(){ renderCart(); showView("cart"); }
+function renderCart(){
+  const box = $("cartBox"); if (!box) return;
+  const items = cartIds().map(id => listings.find(l => l.id === id)).filter(Boolean);
+  if (!items.length) {
+    box.innerHTML = `<h2 class="sech">Keranjang Minat</h2><div class="empty glass"><div class="big">🛒</div><p>Keranjang minatmu masih kosong. Buka iklan yang kamu incar, lalu ketuk "+ Keranjang Minat".</p><br><button class="btn amber" onclick="goHome()">Lihat Iklan</button></div>`;
+    return;
+  }
+  const avail = items.filter(l => l.status !== "sold");
+  const total = avail.reduce((s, l) => s + (Number(l.price) || 0), 0);
+  box.innerHTML = `<h2 class="sech">Keranjang Minat • ${items.length} barang</h2>
+    ${items.map(l => {
+      const img = safeImg(l.photo_url);
+      return `<div class="crow">
+        ${img ? `<img src="${esc(img)}" alt="${esc(l.title)}">` : `<div class="cnoimg">📱</div>`}
+        <div class="ctx">
+          <h4>${esc(l.title)}</h4>
+          <div class="cprice" style="${l.status === 'sold' ? 'color:#9aa5a1;text-decoration:line-through' : ''}">${rp(l.price)}</div>
+          <div style="font-size:11.5px;color:var(--muted)">${esc(l.seller_name || "Penjual")} • ${esc(l.location || "-")}${l.status === 'sold' ? ' • <b style="color:#e11937">SUDAH TERJUAL</b>' : ''}</div>
+        </div>
+        <div class="cbtns">
+          ${l.status !== 'sold' ? `<button style="background:#00aa5b;color:#fff" onclick="window.open(waLink(listings.find(x=>x.id==='${l.id}')),'_blank')">Chat Penjual</button>` : ""}
+          <button style="background:#f1f4f3;color:#556" onclick="removeCart('${l.id}')">Hapus</button>
+        </div>
+      </div>`;
+    }).join("")}
+    <div class="carttotal">
+      <div style="font-size:12.5px;color:#00814a;font-weight:700">Total kalau dibeli semua (barang tersedia)</div>
+      <div style="font-size:21px;font-weight:800;color:#0b1520">${rp(total)}</div>
+      <div style="font-size:12px;color:#565d66;margin-top:3px">Tiap barang dibeli terpisah langsung ke penjualnya — chat penjualnya satu-satu, lalu COD seperti biasa.</div>
+    </div>`;
+}
+
+/* ===== Pencarian ala Tokopedia: riwayat + tren ===== */
+let curTrend = [];
+function searchHist(){ try { return JSON.parse(localStorage.getItem("lb_shist") || "[]"); } catch(e){ return []; } }
+function pushSearchHist(term){
+  term = (term || "").trim();
+  if (term.length < 2) return;
+  const h = searchHist().filter(x => x.toLowerCase() !== term.toLowerCase());
+  h.unshift(term);
+  try { localStorage.setItem("lb_shist", JSON.stringify(h.slice(0, 8))); } catch(e){}
+}
+function clearSearchHist(){ try { localStorage.removeItem("lb_shist"); } catch(e){} renderSearchPanel(); }
+function trendingTerms(){
+  const seen = new Set(); const out = [];
+  const sorted = [...listings].filter(l => l.status !== "sold").sort((a, b) => (b.view_count || 0) - (a.view_count || 0));
+  for (const l of sorted) {
+    const t = (l.title || "").trim().split(/\s+/).slice(0, 2).join(" ");
+    const k = t.toLowerCase();
+    if (t && !seen.has(k)) { seen.add(k); out.push(t); }
+    if (out.length >= 5) break;
+  }
+  return out;
+}
+function applySearchIdx(kind, i){
+  const t = kind === "h" ? searchHist()[i] : curTrend[i];
+  if (!t) return;
+  $("q").value = t;
+  pushSearchHist(t);
+  $("q").dispatchEvent(new Event("input", { bubbles: true }));
+  updateSearchPanel();
+}
+function renderSearchPanel(){
+  const p = $("searchPanel"); if (!p) return;
+  const h = searchHist(); const tr = trendingTerms(); curTrend = tr;
+  if (!h.length && !tr.length) { p.innerHTML = ""; p.className = ""; return; }
+  p.className = "on";
+  p.innerHTML = `<div class="spanel glass">
+    ${h.length ? `<div class="spgroup"><div class="sphead"><b>Terakhir dicari</b><button onclick="clearSearchHist()">Hapus semua</button></div><div class="spchips">${h.map((t, i) => `<button class="spchip" onclick="applySearchIdx('h',${i})">${esc(t)}</button>`).join("")}</div></div>` : ""}
+    ${tr.length ? `<div class="spgroup"><div class="sphead"><b>Lagi tren 🔥</b></div><div class="spchips">${tr.map((t, i) => `<button class="spchip" onclick="applySearchIdx('t',${i})">${esc(t)}</button>`).join("")}</div></div>` : ""}
+  </div>`;
+}
+function updateSearchPanel(){
+  const p = $("searchPanel"); if (!p) return;
+  const on = document.body.classList.contains("searchmode") && !$("q").value.trim();
+  if (!on) { p.className = ""; p.innerHTML = ""; return; }
+  renderSearchPanel();
+}
+
 /* ===== Halaman Toko Penjual ===== */
 let curShopWa = null;
 let shopFrom = "home";
@@ -1198,6 +1317,7 @@ function renderGrid(){
   $("fCount").textContent = fc;
   $("grid").innerHTML = out.map(cardHTML).join("");
   const lt = $("locText"); if (lt) lt.textContent = ($("fLoc2") && $("fLoc2").value) ? $("fLoc2").value : "Seluruh Indonesia";
+  updateCartBadge();
   renderRail();
   const searching = $("q").value.trim() || activeFilterCount()>0 || curCat!=="Semua";
   renderMineBar();
@@ -1237,6 +1357,7 @@ function pushRecent(id){
 </script>
 <script>
 async function openDetail(id){
+  const _qt = $("q").value.trim(); if (_qt) pushSearchHist(_qt);
   const l = listings.find(x=>x.id===id) || curDetail;
   if (!l) return;
   curDetail = l;
@@ -1294,6 +1415,7 @@ function renderDetail(l){
       </div>`}
       <div class="actions">
         <button class="btn" onclick="toggleFav('${l.id}')">${f?"♥ Favorit":"♡ Simpan Favorit"}</button>
+        <button class="btn" onclick="toggleCart('${l.id}')">${inCart(l.id)?"🛒 Di Keranjang ✓":"🛒 + Keranjang Minat"}</button>
         <button class="btn" onclick="shareListing()">🔗 Bagikan</button>
         <button class="btn" onclick="shareWA()">📲 Bagikan ke WA</button>
         <button class="btn" onclick="makePoster()">🖼️ Poster Promo</button>
@@ -1665,6 +1787,7 @@ $("auSignup").addEventListener("click", async () => {
 $("btnSellTop").addEventListener("click", showSell);
 if (window.LBAndroid || window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) { var _dc = $("dlCard"); if (_dc) _dc.style.display = "none"; }
 $("q").addEventListener("input", renderGrid);
+$("q").addEventListener("keydown", e => { if (e.key === "Enter") pushSearchHist($("q").value); });
 ["fCond","fMin","fMax","fSort","fSold","fLoc2"].forEach(id=>{ $(id).addEventListener("input", renderGrid); $(id).addEventListener("change", renderGrid); });
 $("btnFilter").addEventListener("click", ()=>{
   const r = $("filterRow"); r.style.display = r.style.display==="none" ? "flex" : "none";
@@ -1836,13 +1959,14 @@ function setSortTab(v){
   var qEl = document.getElementById("q");
   var back = document.getElementById("btnBackSearch");
   function setSearchMode(on){ document.body.classList.toggle("searchmode", on); }
-  qEl.addEventListener("focus", function(){ setSearchMode(true); window.scrollTo({ top: 0 }); });
-  qEl.addEventListener("input", function(){ if (qEl.value.trim()) setSearchMode(true); });
+  qEl.addEventListener("focus", function(){ setSearchMode(true); window.scrollTo({ top: 0 }); updateSearchPanel(); });
+  qEl.addEventListener("input", function(){ if (qEl.value.trim()) setSearchMode(true); updateSearchPanel(); });
   back.addEventListener("click", function(){
     qEl.value = "";
     setSearchMode(false);
     qEl.blur();
     if (typeof renderGrid === "function") renderGrid();
+    updateSearchPanel();
   });
 })();
 </script>
