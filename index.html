@@ -78,6 +78,7 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
 .catbtn.on .catcirc{border-color:var(--org);transform:scale(1.05);box-shadow:0 0 0 2px var(--org),0 10px 22px rgba(238,77,45,.25)}
 .catbtn.on small{color:var(--orgdeep);font-weight:800}
 .pray{margin-top:12px;margin-bottom:16px;border-radius:var(--r);padding:12px 14px}
+.pray.glass{background-image:linear-gradient(90deg,rgba(255,246,236,.93) 0%,rgba(255,246,236,.75) 45%,rgba(255,246,236,.28) 100%),url('masjid.jpg');background-size:cover;background-position:center right;background-repeat:no-repeat}
 .pray-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .pray-t{font-weight:800;font-size:14px}
 .pray-t small{color:var(--mut);font-weight:600;font-size:11.5px}
@@ -689,7 +690,7 @@ const SUPABASE_URL = "https://lmdbrlcxixacgklsjodr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_b3LoPL6ISOSDepalLhwUQA_I4phB39B";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const CS_WA = "6285786502392";
-const APP_VER = "20261202-sholat2";
+const APP_VER = "20261202-sholat3";
 const CATS = ["Semua","Handphone","Komputer & Laptop","Elektronik Lainnya","Makanan & Minuman","Fashion","Rumah Tangga","Lainnya"];
 const CATSVG = {"Semua":"logo","Handphone":"phone","Komputer & Laptop":"laptop","Elektronik Lainnya":"tv","Makanan & Minuman":"food","Fashion":"shirt","Rumah Tangga":"sofa","Lainnya":"box"};
 function catNorm(c){return {"iPhone":"Handphone","HP Android":"Handphone","Tablet":"Handphone","Laptop & Komputer":"Komputer & Laptop","Kendaraan":"Lainnya"}[c]||c}
