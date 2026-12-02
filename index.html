@@ -77,6 +77,18 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
 .catbtn small{font-size:11px;color:var(--mut);line-height:1.25;text-align:center;font-weight:600}
 .catbtn.on .catcirc{border-color:var(--org);transform:scale(1.05);box-shadow:0 0 0 2px var(--org),0 10px 22px rgba(238,77,45,.25)}
 .catbtn.on small{color:var(--orgdeep);font-weight:800}
+.pray{margin-top:12px;border-radius:var(--r);padding:12px 14px}
+.pray-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pray-t{font-weight:800;font-size:14px}
+.pray-t small{color:var(--mut);font-weight:600;font-size:11.5px}
+.pray-next{font-size:12px;font-weight:800;color:var(--orgdeep);white-space:nowrap}
+.pray-row{display:flex;gap:7px;margin-top:10px}
+.pbox{flex:1;text-align:center;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);border-radius:13px;padding:7px 1px}
+.pbox small{display:block;font-size:10.5px;color:var(--mut);font-weight:700;margin-bottom:2px}
+.pbox b{font-size:13px}
+.pbox.on{background:linear-gradient(135deg,var(--org2),var(--org));color:#fff;box-shadow:0 8px 18px rgba(238,77,45,.30);border-color:transparent}
+.pbox.on small{color:rgba(255,255,255,.85)}
+.pbox.past{opacity:.45}
 /* promo */
 .promo{position:relative;margin-top:2px}
 .track{display:flex;transition:transform .55s cubic-bezier(.22,.9,.26,1)}
@@ -431,7 +443,7 @@ body.searchmode .promo,body.searchmode .greet,body.searchmode #dlCard,body.searc
   <!-- ================= BERANDA ================= -->
   <section class="view on" id="view-home">
     <div class="locbar glass" onclick="openLocFilter()"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Untuk <b id="locText">Seluruh Indonesia</b></span><span class="lchev">›</span></div>
-    <div class="catrow" id="catChips"></div>
+    <div class="pray glass" id="prayCard"><div class="pray-h"><span class="pray-t">🕌 Jadwal Sholat <small id="prayCity">Batang</small></span><span class="pray-next" id="prayNext">Memuat…</span></div><div class="pray-row" id="prayRow"></div></div>
     <div class="promo" id="promo">
       <div class="track" id="promoTrack">
         <div class="slide s1" onclick="showSell()"><div class="em"><span class="emchip"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg></span></div><h3>Punya barang nganggur? Jual aja di sini</h3><p>Pasang iklan gratis, pembeli langsung chat WhatsApp kamu.</p></div>
@@ -469,7 +481,7 @@ body.searchmode .promo,body.searchmode .greet,body.searchmode #dlCard,body.searc
       <button class="scut" onclick="openStore()"><span class="scic"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg></span><small>Pusat Toko</small></button>
       <button class="scut" onclick="navFav()"><span class="scic"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><small>Favorit</small></button>
       <button class="scut" onclick="openCS()"><span class="scic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><small>Chat CS</small></button>
-      <button class="scut" onclick="scrollCats()"><span class="scic"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span><small>Kategori</small></button>
+      <button class="scut" onclick="scrollPray()"><span class="scic"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><small>Sholat</small></button>
     </div>
 
     <div class="layanan">
@@ -677,7 +689,7 @@ const SUPABASE_URL = "https://lmdbrlcxixacgklsjodr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_b3LoPL6ISOSDepalLhwUQA_I4phB39B";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const CS_WA = "6285786502392";
-const APP_VER = "20261202-batik";
+const APP_VER = "20261202-sholat";
 const CATS = ["Semua","Handphone","Komputer & Laptop","Elektronik Lainnya","Makanan & Minuman","Fashion","Rumah Tangga","Lainnya"];
 const CATSVG = {"Semua":"logo","Handphone":"phone","Komputer & Laptop":"laptop","Elektronik Lainnya":"tv","Makanan & Minuman":"food","Fashion":"shirt","Rumah Tangga":"sofa","Lainnya":"box"};
 function catNorm(c){return {"iPhone":"Handphone","HP Android":"Handphone","Tablet":"Handphone","Laptop & Komputer":"Komputer & Laptop","Kendaraan":"Lainnya"}[c]||c}
@@ -715,7 +727,7 @@ async function load(){
   const { data, error } = await sb.from("listings").select("*").order("created_at", {ascending: false}).limit(300);
   if (error) { console.error(error); $("grid").innerHTML = '<div class="empty">Gagal memuat iklan. Cek koneksi internetmu lalu buka lagi ya.</div>'; return }
   listings = data || [];
-  renderCats(); fillLocs(); renderGrid(); applyAvatar();
+  initPrayer(); fillLocs(); renderGrid(); applyAvatar();
 }
 async function loadReviews(){
   try {
@@ -742,10 +754,86 @@ function ratingOf(l){
 function starsText(n){ return "★".repeat(Math.round(n)) + "☆".repeat(5 - Math.round(n)) }
 
 /* ================= BERANDA ================= */
-function renderCats(){
-  $("catChips").innerHTML = CATS.map(c => `<button class="catbtn ${c === curCat ? "on" : ""}" onclick="setCat('${c}')"><span class="catcirc">${ic(CATSVG[c])}</span><small>${esc(c)}</small></button>`).join("");
+const PRAYERS = [["Subuh", "Fajr"], ["Dzuhur", "Dhuhr"], ["Ashar", "Asr"], ["Maghrib", "Maghrib"], ["Isya", "Isha"]];
+let prayTimes = null, prayCity = "Batang", prayNextName = "";
+function prayKey(d){ return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate() }
+async function fetchPrayer(lat, lon, city){
+  const d = new Date(), dd = String(d.getDate()).padStart(2, "0") + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + d.getFullYear();
+  const urls = lat != null
+    ? ["https://api.aladhan.com/v1/timings/" + dd + "?latitude=" + lat + "&longitude=" + lon + "&method=20"]
+    : ["https://api.aladhan.com/v1/timingsByCity/" + dd + "?city=Batang&country=Indonesia&method=20",
+       "https://api.aladhan.com/v1/timings/" + dd + "?latitude=-6.908&longitude=109.73&method=20"];
+  for (const u of urls){
+    try {
+      const j = await (await fetch(u)).json();
+      const t = j.data.timings, clean = {};
+      for (const [nm, k] of PRAYERS) clean[nm] = String(t[k]).slice(0, 5);
+      prayTimes = clean; prayCity = city || "Batang";
+      localStorage.setItem("lk_pray", JSON.stringify({ key: prayKey(new Date()), t: clean, city: prayCity }));
+      return true;
+    } catch(e){}
+  }
+  return false;
 }
-function setCat(c){ curCat = c; renderCats(); renderGrid() }
+async function initPrayer(){
+  try { const c = JSON.parse(localStorage.getItem("lk_pray") || "null"); if (c && c.key === prayKey(new Date())) { prayTimes = c.t; prayCity = c.city } } catch(e){}
+  if (!prayTimes) await fetchPrayer();
+  renderPrayer(); tickPrayer();
+  setInterval(tickPrayer, 1000); setInterval(checkPrayerNotif, 30000);
+  try {
+    const g = JSON.parse(localStorage.getItem("lk_geo") || "null");
+    if (g) { if (prayCity !== "Lokasi kamu") fetchPrayer(g.lat, g.lon, "Lokasi kamu").then(() => { renderPrayer(); tickPrayer() }) }
+    else if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => {
+      const lat = +p.coords.latitude.toFixed(4), lon = +p.coords.longitude.toFixed(4);
+      localStorage.setItem("lk_geo", JSON.stringify({ lat, lon }));
+      fetchPrayer(lat, lon, "Lokasi kamu").then(() => { renderPrayer(); tickPrayer() });
+    }, () => {}, { timeout: 4000, maximumAge: 86400000 });
+  } catch(e){}
+}
+function prayDateToday(hhmm, plusDays){
+  const [h, m] = hhmm.split(":").map(Number), d = new Date();
+  d.setHours(h, m, 0, 0); if (plusDays) d.setDate(d.getDate() + plusDays);
+  return d;
+}
+function nextPrayer(){
+  if (!prayTimes) return null;
+  const now = new Date();
+  for (const [nm] of PRAYERS){ const t = prayDateToday(prayTimes[nm], 0); if (t > now) return { name: nm, at: t } }
+  return { name: "Subuh", at: prayDateToday(prayTimes["Subuh"], 1) };
+}
+function renderPrayer(){
+  if (!prayTimes) { $("prayNext").textContent = "Jadwal tak termuat"; return }
+  $("prayCity").textContent = prayCity;
+  const nx = nextPrayer(), now = new Date();
+  $("prayRow").innerHTML = PRAYERS.map(([nm]) => {
+    const past = prayDateToday(prayTimes[nm], 0) <= now && nx.name !== nm;
+    return `<div class="pbox ${nx.name === nm ? "on" : past ? "past" : ""}"><small>${nm}</small><b>${prayTimes[nm]}</b></div>`;
+  }).join("");
+  prayNextName = nx.name;
+}
+function tickPrayer(){
+  if (!prayTimes) return;
+  if ((JSON.parse(localStorage.getItem("lk_pray") || "{}").key || "") !== prayKey(new Date())) { fetchPrayer().then(() => { renderPrayer() }); return }
+  const nx = nextPrayer(); if (!nx) return;
+  if (nx.name !== prayNextName) renderPrayer();
+  let s = Math.max(0, Math.floor((nx.at - new Date()) / 1000));
+  const hh = String(Math.floor(s / 3600)).padStart(2, "0"), mm = String(Math.floor(s % 3600 / 60)).padStart(2, "0"), ss = String(s % 60).padStart(2, "0");
+  $("prayNext").textContent = nx.name + " " + prayTimes[nx.name] + " • -" + hh + ":" + mm + ":" + ss;
+}
+function checkPrayerNotif(){
+  if (!prayTimes || refreshPerm() !== "granted") return;
+  let sent = {}; try { sent = JSON.parse(localStorage.getItem("lk_pray_notif") || "{}") } catch(e){}
+  const today = prayKey(new Date()); let dirty = false;
+  for (const k of Object.keys(sent)) if (!k.startsWith(today)) { delete sent[k]; dirty = true }
+  const now = new Date();
+  for (const [nm] of PRAYERS){
+    const t = prayDateToday(prayTimes[nm], 0), mins = (t - now) / 60000;
+    const kPre = today + "-pre-" + nm, kAt = today + "-at-" + nm;
+    if (mins <= 10 && mins > 0 && !sent[kPre]) { sent[kPre] = 1; dirty = true; showNotif("⏰ Sebentar lagi masuk waktu " + nm, "Waktu " + nm + " pukul " + prayTimes[nm] + " — sebentar lagi masuk. Yuk siap-siap sholat 🕌", "./") }
+    if (mins <= 0 && mins > -2 && !sent[kAt]) { sent[kAt] = 1; dirty = true; showNotif("🕌 Sudah masuk waktu " + nm, "Waktu " + nm + " telah tiba (" + prayTimes[nm] + "). Selamat menunaikan ibadah sholat.", "./") }
+  }
+  if (dirty) localStorage.setItem("lk_pray_notif", JSON.stringify(sent));
+}
 function setSortTab(s, btn){ curSort = s; document.querySelectorAll("#sortTabs button").forEach(b => b.classList.toggle("on", b === btn)); renderGrid() }
 function fillLocs(){
   const locs = [...new Set(listings.map(l => (l.location || "").trim()).filter(Boolean))].sort();
@@ -982,7 +1070,7 @@ function goBack(){
 function navHome(){ favOnly = false; mineOnly = false; showView("home"); renderGrid() }
 function navFav(){ favOnly = true; mineOnly = false; showView("home"); renderGrid(); window.scrollTo(0, 0) }
 function navSearch(){ showView("home"); setTimeout(() => $("q").focus(), 60) }
-function scrollCats(){ navHome(); setTimeout(() => $("catChips").scrollIntoView({behavior: "smooth", block: "center"}), 80) }
+function scrollPray(){ navHome(); setTimeout(() => $("prayCard").scrollIntoView({behavior: "smooth", block: "center"}), 80) }
 function openLocFilter(){ $("filterRow").classList.add("open"); setTimeout(() => $("fLoc2").focus(), 80); window.scrollTo(0, 0) }
 /* penjaga tombol kembali HP */
 function lbPush(){ try { history.pushState({lb: "guard"}, ""); window.__lbGuard = true } catch(e){} }
