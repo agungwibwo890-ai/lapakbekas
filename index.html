@@ -701,7 +701,7 @@ const SUPABASE_URL = "https://lmdbrlcxixacgklsjodr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_b3LoPL6ISOSDepalLhwUQA_I4phB39B";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const CS_WA = "6285786502392";
-const APP_VER = "20261202-nabila";
+const APP_VER = "20261202-nabila4";
 const CATS = ["Semua","Handphone","Komputer & Laptop","Elektronik Lainnya","Makanan & Minuman","Fashion","Rumah Tangga","Lainnya"];
 const CATSVG = {"Semua":"logo","Handphone":"phone","Komputer & Laptop":"laptop","Elektronik Lainnya":"tv","Makanan & Minuman":"food","Fashion":"shirt","Rumah Tangga":"sofa","Lainnya":"box"};
 function catNorm(c){return {"iPhone":"Handphone","HP Android":"Handphone","Tablet":"Handphone","Laptop & Komputer":"Komputer & Laptop","Kendaraan":"Lainnya"}[c]||c}
@@ -1651,10 +1651,10 @@ function renderThread(keepScroll){
     </div>`;
   if (nearBottom) setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 60);
 }
-/* ================= ASISTEN LUNAAA ================= */
+/* ================= ASISTEN NABILA ================= */
 let asMsgs = [], asTyping = false;
 try { asMsgs = JSON.parse(localStorage.getItem("lk_asisten") || "[]") } catch(e){ asMsgs = [] }
-if (!Array.isArray(asMsgs) || !asMsgs.length) asMsgs = [{r: "a", t: "Haii, Aku Nabilaa, asisten untuk owner LapakKita 💗 Ngobrol apa aja sama aku di sini, biar kamu ga bosen haha"}];
+if (!Array.isArray(asMsgs) || !asMsgs.length) asMsgs = [{r: "a", t: "Haii, Aku Nabilaa 💗 Ngobrol apa aja sama aku di sini, biar kamu ga bosen"}];
 function asSave(){ try { localStorage.setItem("lk_asisten", JSON.stringify(asMsgs.slice(-60))) } catch(e){} }
 function openAsisten(){ showView("asisten"); renderAsisten(); setTimeout(() => { const i = $("asInput"); if (i) i.focus() }, 150) }
 function renderAsisten(){
@@ -1662,7 +1662,8 @@ function renderAsisten(){
     <div class="threadhead glass">
       <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--org2),var(--org));display:flex;align-items:center;justify-content:center;flex:none"><svg class="ic" style="width:24px;height:24px" aria-hidden="true"><use href="#i-logow"/></svg></div>
       <div style="flex:1;min-width:0"><b style="display:block">Nabila — Asisten LapakKita</b>
-      <small style="color:var(--mut)">Asisten AI • biasanya balas dalam hitungan detik</small></div>
+      <small style="color:var(--mut)">Online • siap nemenin kamu 24 jam 💗</small></div>
+      <button onclick="resetAsisten()" title="Mulai ulang chat" aria-label="Mulai ulang chat" style="flex:none;border:1px solid rgba(238,77,45,.35);background:rgba(255,255,255,.6);color:var(--org);border-radius:999px;padding:7px 12px;font-weight:800;font-size:12px;cursor:pointer">↺ Ulang</button>
     </div>
     <div class="chatmsgs">
       ${asMsgs.map(m => `<div class="bub ${m.r === "u" ? "me" : "them"}">${esc(m.t).replace(/\n/g, "<br>")}</div>`).join("")}
@@ -1679,6 +1680,7 @@ function renderAsisten(){
     </div>`;
   setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 60);
 }
+function resetAsisten(){ asMsgs = [{r: "a", t: "Haii, Aku Nabilaa 💗 Ngobrol apa aja sama aku di sini, biar kamu ga bosen"}]; asSave(); renderAsisten(); toast("Chat dimulai ulang ✨") }
 function askAsisten(text){ const i = $("asInput"); if (i) i.value = text; sendAsisten() }
 async function sendAsisten(){
   const inp = $("asInput"); if (!inp || asTyping) return;
