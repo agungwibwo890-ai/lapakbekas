@@ -143,6 +143,14 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
 .scic{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:var(--glass);box-shadow:0 4px 12px rgba(29,36,51,.07);color:var(--orgdeep)}
 .scic .ic{width:22px;height:22px}
 .scut small{font-size:11px;font-weight:700;color:var(--mut)}
+.tupsec{margin-top:14px}
+.tuphead{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.tuphead b{font-size:14.5px}
+.turow{display:flex;gap:10px}
+.tucard{flex:1;border-radius:16px;overflow:hidden;padding:0;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink)}
+.tucard img{width:100%;height:76px;object-fit:cover;display:block}
+.tuname{display:block;font-weight:800;font-size:12.5px;padding:7px 9px 0}
+.tucard small{display:block;color:var(--mut);font-size:10.5px;font-weight:600;padding:1px 9px 9px}
 .stats2{margin-top:12px;display:flex;gap:10px}
 .stats2 .stat{flex:1;border-radius:16px;padding:11px 6px;text-align:center}
 .stats2 .stat b{font-size:16.5px;display:block;color:var(--orgdeep)}
@@ -335,7 +343,7 @@ body.searchmode #searchPanel{display:block}
 #lightbox img{max-width:94vw;max-height:88vh;border-radius:14px}
 .rip{position:absolute;border-radius:50%;background:rgba(238,77,45,.16);transform:scale(0);pointer-events:none;animation:rip .55s ease-out forwards}
 @keyframes rip{to{transform:scale(2.6);opacity:0}}
-body.searchmode .promo,body.searchmode .greet,body.searchmode #dlCard,body.searchmode .scuts,body.searchmode .stats2,body.searchmode .locbar,body.searchmode .catrow,body.searchmode .toolbar,body.searchmode .sorttabs,body.searchmode .railwrap,body.searchmode #notifBanner{display:none!important}
+body.searchmode .promo,body.searchmode .tupsec,body.searchmode .greet,body.searchmode #dlCard,body.searchmode .scuts,body.searchmode .stats2,body.searchmode .locbar,body.searchmode .catrow,body.searchmode .toolbar,body.searchmode .sorttabs,body.searchmode .railwrap,body.searchmode #notifBanner{display:none!important}
 .trow{display:flex;gap:11px;align-items:center;border-radius:15px;padding:11px 12px;margin-top:9px;cursor:pointer}
 .trow img{width:48px;height:48px;border-radius:11px;object-fit:cover;flex:none;background:#f3f4f6}
 .trow .ttx{flex:1;min-width:0}
@@ -498,6 +506,7 @@ body.searchmode .promo,body.searchmode .greet,body.searchmode #dlCard,body.searc
       </button>
     </div>
 
+    <div class="tupsec"><div class="tuphead"><b>🎮 Top Up Game</b><span class="soonchip">Segera</span></div><div class="turow"><button class="tucard glass" onclick="openSoon('Top Up Free Fire')"><img src="topup-ff.jpg" alt="Free Fire"><span class="tuname">Free Fire</span><small>Diamond FF</small></button><button class="tucard glass" onclick="openSoon('Top Up Mobile Legends')"><img src="topup-ml.jpg" alt="Mobile Legends"><span class="tuname">Mobile Legends</span><small>Diamond ML</small></button><button class="tucard glass" onclick="openSoon('Top Up PUBG Mobile')"><img src="topup-pubg.jpg" alt="PUBG Mobile"><span class="tuname">PUBG Mobile</span><small>UC PUBG</small></button></div></div>
     <div class="stats2">
       <div class="stat glass"><b id="stAvail">–</b><small>Barang tersedia</small></div>
       <div class="stat glass"><b id="stSeller">–</b><small>Penjual aktif</small></div>
@@ -690,7 +699,7 @@ const SUPABASE_URL = "https://lmdbrlcxixacgklsjodr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_b3LoPL6ISOSDepalLhwUQA_I4phB39B";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const CS_WA = "6285786502392";
-const APP_VER = "20261202-sholat3";
+const APP_VER = "20261202-topup";
 const CATS = ["Semua","Handphone","Komputer & Laptop","Elektronik Lainnya","Makanan & Minuman","Fashion","Rumah Tangga","Lainnya"];
 const CATSVG = {"Semua":"logo","Handphone":"phone","Komputer & Laptop":"laptop","Elektronik Lainnya":"tv","Makanan & Minuman":"food","Fashion":"shirt","Rumah Tangga":"sofa","Lainnya":"box"};
 function catNorm(c){return {"iPhone":"Handphone","HP Android":"Handphone","Tablet":"Handphone","Laptop & Komputer":"Komputer & Laptop","Kendaraan":"Lainnya"}[c]||c}
