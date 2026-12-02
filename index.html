@@ -688,7 +688,7 @@ const SUPABASE_URL = "https://lmdbrlcxixacgklsjodr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_b3LoPL6ISOSDepalLhwUQA_I4phB39B";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const CS_WA = "6285786502392";
-const APP_VER = "20261202-bersih";
+const APP_VER = "20261202-fix-edit";
 const CATS = ["Semua","Handphone","Komputer & Laptop","Elektronik Lainnya","Makanan & Minuman","Fashion","Rumah Tangga","Lainnya"];
 const CATSVG = {"Semua":"logo","Handphone":"phone","Komputer & Laptop":"laptop","Elektronik Lainnya":"tv","Makanan & Minuman":"food","Fashion":"shirt","Rumah Tangga":"sofa","Lainnya":"box"};
 function catNorm(c){return {"iPhone":"Handphone","HP Android":"Handphone","Tablet":"Handphone","Laptop & Komputer":"Komputer & Laptop","Kendaraan":"Lainnya"}[c]||c}
@@ -1008,7 +1008,7 @@ function renderDetail(l){
       <button class="btn ghost sm" onclick="reportListing('${l.id}')">🚩 Laporkan</button>
     </div>
     ${owner ? `<div class="dactions">
-      <button class="btn sm" onclick="openEdit('${l.id}')">✏️ Edit</button>
+      <button class="btn sm" onclick="ownerAct('${l.id}','edit')">✏️ Edit</button>
       ${sold ? "" : `<button class="btn sm" onclick="ownerAct('${l.id}','sold')">✓ Tandai Terjual</button>`}
       <button class="btn danger sm" onclick="ownerAct('${l.id}','delete')">🗑️ Hapus</button>
     </div>` : ""}
@@ -1213,6 +1213,14 @@ let pendingCode = null;
 function ownerAct(id, action){
   const l = listings.find(x => x.id === id); if (!l) return;
   if (action === "delete" && !confirm("Hapus iklan ini selamanya?")) return;
+  if (action === "edit") {
+    if (isMineAuth(l)) { openEdit(id); return }
+    pendingCode = { id, action };
+    $("codeTitle").textContent = "Edit iklan — kode rahasia";
+    $("codeInput").value = "";
+    openModal("codeModal");
+    return;
+  }
   if (isMineAuth(l)) { doOwnerRpc(l, action, null); return }
   pendingCode = { id, action };
   $("codeTitle").textContent = action === "sold" ? "Tandai terjual — kode rahasia" : action === "delete" ? "Hapus iklan — kode rahasia" : "Kode rahasia iklan";
