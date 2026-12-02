@@ -488,14 +488,6 @@ body.searchmode .promo,body.searchmode .tupsec,body.searchmode .greet,body.searc
       <button style="background:linear-gradient(135deg,#ff7337,#ee4d2d);color:#fff" onclick="enableNotif()">Aktifkan</button>
     </div>
 
-    <div class="scuts">
-      <button class="scut" onclick="showSell()"><span class="scic"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span><small>Jual Barang</small></button>
-      <button class="scut" onclick="openStore()"><span class="scic"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg></span><small>Pusat Toko</small></button>
-      <button class="scut" onclick="navFav()"><span class="scic"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><small>Favorit</small></button>
-      <button class="scut" onclick="openCS()"><span class="scic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><small>Chat CS</small></button>
-      <button class="scut" onclick="scrollPray()"><span class="scic"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><small>Sholat</small></button>
-    </div>
-
     <div class="layanan">
       <button class="lay glass" onclick="openSoon('Beli Pulsa')">
         <span class="layic" style="background:#ffe8e0;color:#d63e1f"><svg class="ic" aria-hidden="true"><use href="#i-pulsa"/></svg></span>
@@ -510,12 +502,6 @@ body.searchmode .promo,body.searchmode .tupsec,body.searchmode .greet,body.searc
     </div>
 
     <div class="tupsec"><div class="tuphead"><b>🎮 Top Up Game</b><span class="soonchip">Segera</span></div><div class="turow"><button class="tucard glass" onclick="openSoon('Top Up Free Fire')"><img src="game-ff.jpg" alt="Free Fire"><span class="tuname">Free Fire</span><small>Diamond FF</small></button><button class="tucard glass" onclick="openSoon('Top Up Mobile Legends')"><img src="game-ml.jpg" alt="Mobile Legends"><span class="tuname">Mobile Legends</span><small>Diamond ML</small></button><button class="tucard glass" onclick="openSoon('Top Up PUBG Mobile')"><img src="game-pubg.jpg" alt="PUBG Mobile"><span class="tuname">PUBG Mobile</span><small>UC PUBG</small></button></div></div>
-    <div class="stats2">
-      <div class="stat glass"><b id="stAvail">–</b><small>Barang tersedia</small></div>
-      <div class="stat glass"><b id="stSeller">–</b><small>Penjual aktif</small></div>
-      <div class="stat glass"><b id="stSold">–</b><small>Sudah terjual</small></div>
-    </div>
-
     <div class="toolbar"><span class="tlabel" id="gridLabel">Jelajahi</span>
       <button class="filterbtn" id="btnFilter2"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg> Filter</button>
     </div>
@@ -702,7 +688,7 @@ const SUPABASE_URL = "https://lmdbrlcxixacgklsjodr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_b3LoPL6ISOSDepalLhwUQA_I4phB39B";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const CS_WA = "6285786502392";
-const APP_VER = "20261202-sambutan";
+const APP_VER = "20261202-bersih";
 const CATS = ["Semua","Handphone","Komputer & Laptop","Elektronik Lainnya","Makanan & Minuman","Fashion","Rumah Tangga","Lainnya"];
 const CATSVG = {"Semua":"logo","Handphone":"phone","Komputer & Laptop":"laptop","Elektronik Lainnya":"tv","Makanan & Minuman":"food","Fashion":"shirt","Rumah Tangga":"sofa","Lainnya":"box"};
 function catNorm(c){return {"iPhone":"Handphone","HP Android":"Handphone","Tablet":"Handphone","Laptop & Komputer":"Komputer & Laptop","Kendaraan":"Lainnya"}[c]||c}
@@ -920,7 +906,7 @@ function renderGrid(){
   const avail = listings.filter(l => l.status !== "sold").length;
   const sold = listings.filter(l => l.status === "sold").length;
   const sellers = new Set(listings.map(l => normWa(l.wa_number)).filter(Boolean)).size;
-  $("stAvail").textContent = avail; $("stSold").textContent = sold; $("stSeller").textContent = sellers;
+  const _sa = $("stAvail"); if (_sa) { _sa.textContent = avail; $("stSold").textContent = sold; $("stSeller").textContent = sellers; }
   renderRail(); updateCartBadge();
 }
 function toggleFav(id, btn){
