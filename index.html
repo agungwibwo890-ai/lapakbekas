@@ -612,7 +612,7 @@ body.searchmode .promo,body.searchmode .tupsec,body.searchmode .greet,body.searc
     <h3 class="secttl">💬 Chat</h3>
     <div class="trow glass" onclick="openAsisten()" style="border:1.5px solid rgba(238,77,45,.35)">
       <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--org2),var(--org));display:flex;align-items:center;justify-content:center;flex:none"><svg class="ic" style="width:26px;height:26px" aria-hidden="true"><use href="#i-logow"/></svg></div>
-      <div class="ttx"><b>Lunaaa — Asisten LapakKita 🤖</b><small>Tanya apa aja: iklan, cara jualan, tips aman…</small></div>
+      <div class="ttx"><b>Nabila — Asisten LapakKita 💗</b><small>Tanya apa aja: iklan, cara jualan, tips aman…</small></div>
       <span class="chev">›</span>
     </div>
     <div id="chatListBox"></div>
@@ -701,7 +701,7 @@ const SUPABASE_URL = "https://lmdbrlcxixacgklsjodr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_b3LoPL6ISOSDepalLhwUQA_I4phB39B";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const CS_WA = "6285786502392";
-const APP_VER = "20261202-csfresh";
+const APP_VER = "20261202-nabila";
 const CATS = ["Semua","Handphone","Komputer & Laptop","Elektronik Lainnya","Makanan & Minuman","Fashion","Rumah Tangga","Lainnya"];
 const CATSVG = {"Semua":"logo","Handphone":"phone","Komputer & Laptop":"laptop","Elektronik Lainnya":"tv","Makanan & Minuman":"food","Fashion":"shirt","Rumah Tangga":"sofa","Lainnya":"box"};
 function catNorm(c){return {"iPhone":"Handphone","HP Android":"Handphone","Tablet":"Handphone","Laptop & Komputer":"Komputer & Laptop","Kendaraan":"Lainnya"}[c]||c}
@@ -1654,19 +1654,19 @@ function renderThread(keepScroll){
 /* ================= ASISTEN LUNAAA ================= */
 let asMsgs = [], asTyping = false;
 try { asMsgs = JSON.parse(localStorage.getItem("lk_asisten") || "[]") } catch(e){ asMsgs = [] }
-if (!Array.isArray(asMsgs) || !asMsgs.length) asMsgs = [{r: "a", t: "Haii, aku Lunaaa, asisten LapakKita 🤖💛\nTanya apa aja ya — iklan yang lagi tayang, cara pasang iklan, tips aman COD, atau minta dibantu bikinin judul & deskripsi iklan juga bisa!"}];
+if (!Array.isArray(asMsgs) || !asMsgs.length) asMsgs = [{r: "a", t: "Haii, Aku Nabilaa, asisten untuk owner LapakKita 💗 Ngobrol apa aja sama aku di sini, biar kamu ga bosen haha"}];
 function asSave(){ try { localStorage.setItem("lk_asisten", JSON.stringify(asMsgs.slice(-60))) } catch(e){} }
 function openAsisten(){ showView("asisten"); renderAsisten(); setTimeout(() => { const i = $("asInput"); if (i) i.focus() }, 150) }
 function renderAsisten(){
   $("asistenBox").innerHTML = `
     <div class="threadhead glass">
       <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--org2),var(--org));display:flex;align-items:center;justify-content:center;flex:none"><svg class="ic" style="width:24px;height:24px" aria-hidden="true"><use href="#i-logow"/></svg></div>
-      <div style="flex:1;min-width:0"><b style="display:block">Lunaaa — Asisten LapakKita</b>
+      <div style="flex:1;min-width:0"><b style="display:block">Nabila — Asisten LapakKita</b>
       <small style="color:var(--mut)">Asisten AI • biasanya balas dalam hitungan detik</small></div>
     </div>
     <div class="chatmsgs">
       ${asMsgs.map(m => `<div class="bub ${m.r === "u" ? "me" : "them"}">${esc(m.t).replace(/\n/g, "<br>")}</div>`).join("")}
-      ${asTyping ? '<div class="bub them">Lunaaa lagi ngetik…</div>' : ""}
+      ${asTyping ? '<div class="bub them">Nabila lagi ngetik…</div>' : ""}
     </div>
     <div class="aschips">
       <button class="aschip" onclick="askAsisten('Ada barang apa aja yang lagi dijual?')">🛍️ Barang yang lagi dijual</button>
@@ -1674,7 +1674,7 @@ function renderAsisten(){
       <button class="aschip" onclick="askAsisten('Kasih tips transaksi yang aman dong')">🛡️ Tips aman</button>
     </div>
     <div class="composer">
-      <input id="asInput" placeholder="Tanya Lunaaa…" maxlength="500" onkeydown="if(event.key==='Enter')sendAsisten()">
+      <input id="asInput" placeholder="Tanya Nabila…" maxlength="500" onkeydown="if(event.key==='Enter')sendAsisten()">
       <button class="btn" style="padding:11px 18px" onclick="sendAsisten()">Kirim</button>
     </div>`;
   setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 60);
@@ -1910,6 +1910,6 @@ if (window.__gcIsApp) { const d = $("dlCard"); if (d) d.style.display = "none" }
   setTimeout(() => tabPillTo($("navHome")), 400);
 })();
 </script>
-<button id="asBtn" onclick="openAsisten()" aria-label="Chat dengan Asisten Lunaaa"><img src="cs-lunaaa3.jpg" alt="Lunaaa"></button>
+<button id="asBtn" onclick="openAsisten()" aria-label="Chat dengan Asisten Nabila"><img src="cs-lunaaa3.jpg" alt="Nabila"></button>
 </body>
 </html>
