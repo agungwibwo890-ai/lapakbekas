@@ -507,7 +507,7 @@ body.searchmode .promo,body.searchmode .tokmenu,body.searchmode .tupsec,body.sea
       <button class="tm" data-cat="Lainnya" onclick="setCat('Lainnya')"><span class="tmic"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><small>Lainnya</small></button>
     </div>
 
-    <a id="dlCard" href="https://github.com/lapakbekas/lapakbekas/releases/download/v2.1/LapakBekas.apk" style="text-decoration:none">
+    <a id="dlCard" href="https://github.com/lapakbekas/lapakbekas/releases/download/v2.1/LapakBekas.apk" style="text-decoration:none" onclick="refDownload()">
       <div class="dic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></div>
       <div><b>LapakKita di HP kamu</b><small>Pasang aplikasinya — notif barang baru &amp; buka lebih cepat • APK 155 KB</small></div>
       <div class="dlpill">⬇ Download</div>
@@ -699,6 +699,20 @@ body.searchmode .promo,body.searchmode .tokmenu,body.searchmode .tupsec,body.sea
         <li>Klik tombol <b>Ikut Giveaway</b> — kamu terdaftar lewat WhatsApp</li>
       </ol>
       <div class="garef"><small>Kode undanganmu — bagikan ke teman:</small><b id="gaRefCode">LK-•••••</b></div>
+      <div id="gaBindBox" style="margin:12px auto 0;max-width:320px;text-align:left">
+        <input id="gaName" type="text" placeholder="Nama kamu" style="width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;font-family:inherit;font-size:14px">
+        <input id="gaWa" type="tel" placeholder="Nomor WA kamu (08…)" style="width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;font-family:inherit;font-size:14px">
+        <button class="btn ghost" style="width:100%" onclick="bindRef()">Daftarkan Kode Saya</button>
+      </div>
+      <div id="gaStats" style="margin:12px auto 0;max-width:320px;text-align:left;font-size:13px;line-height:1.6"></div>
+      <div style="margin:14px auto 0;max-width:320px;text-align:left">
+        <small style="color:var(--mut);font-size:11.5px">Cek aktivitas kode undangan lain:</small>
+        <div style="display:flex;gap:6px;margin-top:4px">
+          <input id="gaCek" type="text" placeholder="LK-XXXXX" style="flex:1;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-family:inherit;font-size:14px;text-transform:uppercase">
+          <button class="btn" style="padding:10px 16px" onclick="cekRef()">Cek</button>
+        </div>
+        <div id="gaCekOut" style="margin-top:8px;font-size:13px;line-height:1.6"></div>
+      </div>
       <button class="btn ghost" style="width:100%;margin-top:10px" onclick="shareRef()">📤 Bagikan Undangan</button>
       <button class="btn" style="width:100%;margin-top:8px" onclick="ikutGA()">🎁 Ikut Giveaway</button>
       <p class="msub" style="margin:10px auto 0;max-width:320px">Pemenang diumumkan Senin, 7 Desember 2026 di aplikasi ini. Hadiah dikirim ke nomor DANA pemenang. Makin banyak teman yang kamu ajak, makin besar peluang menangmu!</p>
@@ -748,7 +762,7 @@ const SUPABASE_URL = "https://lmdbrlcxixacgklsjodr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_b3LoPL6ISOSDepalLhwUQA_I4phB39B";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const CS_WA = "6285786502392";
-const APP_VER = "20261203-giveaway2";
+const APP_VER = "20261203-referral";
 const CATS = ["Semua","Handphone","Komputer & Laptop","Elektronik Lainnya","Makanan & Minuman","Fashion","Rumah Tangga","Lainnya"];
 const CATSVG = {"Semua":"logo","Handphone":"phone","Komputer & Laptop":"laptop","Elektronik Lainnya":"tv","Makanan & Minuman":"food","Fashion":"shirt","Rumah Tangga":"sofa","Lainnya":"box"};
 function catNorm(c){return {"iPhone":"Handphone","HP Android":"Handphone","Tablet":"Handphone","Laptop & Komputer":"Komputer & Laptop","Kendaraan":"Lainnya"}[c]||c}
@@ -1140,9 +1154,18 @@ lbPush();
 /* ================= MODAL ================= */
 function myRef(){ let c = localStorage.getItem("lk_refcode"); if(!c){ c = "LK-" + Math.random().toString(36).slice(2, 7).toUpperCase(); try{ localStorage.setItem("lk_refcode", c) }catch(e){} } return c }
 try{ const _r = new URLSearchParams(location.search).get("ref"); if(_r) localStorage.setItem("lk_from_ref", _r) }catch(e){}
-function openGA(){ const el = document.getElementById("gaRefCode"); if(el) el.textContent = myRef(); openModal("gaModal") }
+function openGA(){ const el = document.getElementById("gaRefCode"); if(el) el.textContent = myRef(); openModal("gaModal"); loadRefPanel() }
 function ikutGA(){ const from = localStorage.getItem("lk_from_ref"); let msg = "Halo! Saya mau ikut GIVEAWAY saldo DANA di LapakKita 🎁\nKode undangan saya: " + myRef(); if(from && from !== myRef()) msg += "\nSaya diajak oleh kode: " + from; window.open("https://wa.me/" + CS_WA + "?text=" + encodeURIComponent(msg), "_blank") }
 function shareRef(){ const c = myRef(); const txt = "🎁 Ada GIVEAWAY saldo DANA di LapakKita! Pasang iklan gratis & ajak teman, bisa menang saldo DANA gratis. Buka aplikasinya: https://lapakbekas.github.io/lapakbekas/?ref=" + c + " — kalau ikut giveaway, sebut kodeku " + c + " yaa!"; if(navigator.share){ navigator.share({ title: "LapakKita", text: txt }).catch(() => {}) } else { window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank") } }
+function vid(){ let v = localStorage.getItem("lk_vid"); if(!v){ v = "v" + Math.random().toString(36).slice(2, 10); try{ localStorage.setItem("lk_vid", v) }catch(e){} } return v }
+async function logRefEvent(type){ try{ const code = localStorage.getItem("lk_from_ref"); if(!code || code === myRef()) return; const key = "lk_ref_" + type + "_" + code; if(localStorage.getItem(key)) return; localStorage.setItem(key, "1"); await sb.from("referral_events").insert({ code: code, type: type, visitor_id: vid() }) }catch(e){} }
+function refDownload(){ logRefEvent("download") }
+setTimeout(() => logRefEvent("visit"), 1600);
+async function bindRef(){ const nm = document.getElementById("gaName").value.trim(); const wa = normWa(document.getElementById("gaWa").value); if(wa.length < 9){ toast("Nomor WA-nya belum benar 🙏"); return } try{ const { error } = await sb.from("referral_codes").upsert({ code: myRef(), wa_number: wa, name: nm }); if(error) throw error; localStorage.setItem("lk_ref_wa", wa); localStorage.setItem("lk_ref_name", nm); toast("Kode undangan terdaftar ✅"); loadRefPanel() }catch(e){ toast("Belum bisa daftar, coba lagi ya 🙏") } }
+async function refStats(code){ try{ const { data } = await sb.from("referral_events").select("type").eq("code", code).limit(1000); if(!data) return null; return { visit: data.filter(d => d.type === "visit").length, download: data.filter(d => d.type === "download").length } }catch(e){ return null } }
+function refListings(wa){ return listings.filter(l => normWa(l.wa_number) === wa) }
+async function loadRefPanel(){ const wa = localStorage.getItem("lk_ref_wa"); const box = document.getElementById("gaBindBox"); const st = document.getElementById("gaStats"); if(!st) return; if(wa){ if(box) box.style.display = "none"; const mine = refListings(wa); const s = await refStats(myRef()); st.innerHTML = "📊 <b>Aktivitas referral saya</b><br>Link dibuka: <b>" + (s ? s.visit : "–") + "</b> • Klik download: <b>" + (s ? s.download : "–") + "</b><br>Status iklan saya: " + (mine.length ? "✅ sudah pasang " + mine.length + " iklan" : "❌ belum pasang iklan") } else { st.innerHTML = "Daftarkan kodemu pakai nomor WA biar aktivitas referralmu terlacak 👇" } }
+async function cekRef(){ const code = document.getElementById("gaCek").value.trim().toUpperCase(); const out = document.getElementById("gaCekOut"); if(!code){ out.textContent = "Isi kodenya dulu ya 🙏"; return } out.textContent = "Mengecek…"; try{ const { data } = await sb.from("referral_codes").select("*").eq("code", code).limit(1); if(!data || !data.length){ out.textContent = "Kode " + code + " belum terdaftar."; return } const r = data[0]; const mine = refListings(r.wa_number); const s = await refStats(code); out.innerHTML = "👤 <b>" + esc(r.name || "-") + "</b> (" + code + ")<br>Link dibuka: <b>" + (s ? s.visit : "–") + "</b> • Klik download: <b>" + (s ? s.download : "–") + "</b><br>Iklan: " + (mine.length ? "✅ " + mine.length + " iklan: " + mine.map(l => esc(l.title)).join(", ") : "❌ belum pasang iklan") }catch(e){ out.textContent = "Belum bisa mengecek sekarang 🙏" } }
 function openSoon(name){
   document.getElementById('soonTitle').textContent = name;
   openModal('soonModal');
